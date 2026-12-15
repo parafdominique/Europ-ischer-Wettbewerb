@@ -1,0 +1,1015 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Europa und der Stier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: ein großer 3D-Betrachter mit Bedienleiste darüber, darunter Kennzahlen und kurze Erklärung. */
+:root {
+  --bg: #F2F5F7; --surface: #FFFFFF; --fg: #14202B; --fg-soft: #4A5B69; --line: #D3DBE2;
+  --accent: #1F5F7A; --gap: #B8304F; --sky1: #DCEBF2; --sky2: #F3E9D6;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1822; --surface: #152432; --fg: #E6ECF1; --fg-soft: #A3B3C0; --line: #2A3D4E;
+    --accent: #6BB6D3; --gap: #F0708F; --sky1: #14283A; --sky2: #2C2A45; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1822; --surface: #152432; --fg: #E6ECF1; --fg-soft: #A3B3C0; --line: #2A3D4E;
+  --accent: #6BB6D3; --gap: #F0708F; --sky1: #14283A; --sky2: #2C2A45; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-ui); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; font-weight: 700; margin-top: 36px; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { font-size: 1.08rem; color: var(--fg-soft); max-width: 64ch; margin: 14px 0 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; align-items: center; }
+.grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.grp > label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); font-weight: 600; margin-right: 4px; }
+.grp button {
+  font: inherit; font-weight: 500; font-size: 0.93rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 15px; cursor: pointer; min-height: 44px;
+}
+.grp button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.grp button:focus-visible, input[type=range]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+input[type=range] { width: 170px; accent-color: var(--accent); min-height: 44px; }
+.viewer {
+  position: relative; margin-top: 16px; aspect-ratio: 16 / 10; min-height: 340px; max-height: 80vh; border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, var(--sky1), var(--sky2));
+}
+.viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.viewer canvas:active { cursor: grabbing; }
+.ruler { position: absolute; inset: 0; pointer-events: none; }
+.tk { position: absolute; display: flex; align-items: center; transform: translateY(-50%); font-size: 0.78rem; font-weight: 700; color: var(--fg); white-space: nowrap; }
+.tk i { display: block; width: 26px; height: 0; border-top: 2px solid var(--fg); }
+.tk span { margin-left: 4px; padding: 1px 6px; border-radius: 4px; background: color-mix(in srgb, var(--surface) 82%, transparent); }
+.tk.wm { color: var(--gap); } .tk.wm i { border-top-color: var(--gap); }
+.gb { position: absolute; width: 0; border-left: 3px dotted var(--gap); transform: translateX(-1px); }
+.gb::before, .gb::after { content: ""; position: absolute; left: -7px; width: 12px; border-top: 2px solid var(--gap); }
+.gb::before { top: 0; } .gb::after { bottom: 0; }
+.tk.gl { color: var(--gap); }
+.tag { position: absolute; transform: translate(calc(-100% - 10px), -50%); font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--gap);
+  background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--gap); border-radius: 6px; padding: 2px 8px; pointer-events: none; white-space: nowrap; }
+[hidden] { display: none !important; }
+.status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  color: var(--fg); font-weight: 500; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.hint { margin: 8px 0 0; font-size: 0.88rem; color: var(--fg-soft); }
+.readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.readout dt { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); font-weight: 600; }
+.readout dd { margin: 4px 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 3vw, 1.7rem); font-variant-numeric: tabular-nums; }
+.readout .gapval { color: var(--gap); }
+.sentence { margin: 16px 0 0; max-width: 70ch; }
+.what { margin: 4px 0 0; color: var(--fg-soft); font-size: 0.95rem; max-width: 70ch; }
+.prose { max-width: 70ch; }
+.prose p { margin: 10px 0 0; }
+.prose a { color: var(--accent); }
+@media (max-width: 560px) { .readout { grid-template-columns: 1fr; gap: 12px; } input[type=range] { width: 130px; } }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: center; margin: -28px 0 0; padding: 10px 0; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.nav b { font-family: var(--font-display); margin-right: auto; }
+.nav a { color: var(--fg-soft); text-decoration: none; padding: 6px 2px; }
+.nav a:hover { color: var(--accent); }
+article { margin-top: 16px; max-width: 68ch; font-size: 1.05rem; line-height: 1.7; }
+article h2 { scroll-margin-top: 64px; }
+article h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 28px 0 0; }
+article p { margin: 14px 0 0; }
+article ul { margin: 14px 0 0; padding-left: 1.3em; }
+article li { margin: 6px 0; }
+article sup a { font-size: 0.72rem; color: var(--accent); text-decoration: none; padding: 0 1px; font-weight: 600; }
+article a { color: var(--accent); }
+.callout { margin: 24px 0 0; padding: 14px 18px; border-left: 4px solid var(--gap); background: var(--surface); font-size: 0.97rem; line-height: 1.55; border-radius: 0 8px 8px 0; }
+.sources { font-size: 0.92rem; line-height: 1.5; padding-left: 1.4em; }
+.sources li { margin: 8px 0; scroll-margin-top: 64px; }
+.sources a { color: var(--accent); word-break: break-word; }
+.stag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; color: var(--fg-soft); margin-left: 6px; white-space: nowrap; }
+.foot { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--fg-soft); }
+.foot a { color: var(--accent); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.viewer { aspect-ratio: auto; height: clamp(380px, 74vh, 740px); max-height: none; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px color-mix(in srgb, var(--fg) 40%, transparent); }
+.viewer::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, color-mix(in srgb, var(--fg) 14%, transparent) 130%); }
+.status { flex-direction: column; gap: 14px; z-index: 2; }
+.prog { width: min(260px, 70%); height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 15%, transparent); overflow: hidden; }
+.prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.readout { margin-top: 16px; padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; gap: 18px; }
+.readout > div { min-width: 0; }
+.readout > div + div { border-left: 1px solid var(--line); padding-left: 22px; }
+@media (max-width: 560px) { .readout > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 12px; } .viewer { height: clamp(340px, 62vh, 560px); } }
+.grp button { transition: background .15s ease, border-color .15s ease, transform .1s ease; }
+.grp button:hover { border-color: var(--accent); }
+.grp button:active { transform: scale(0.97); }
+.tag { box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--fg) 50%, transparent); }
+.fs { position: absolute; top: 10px; right: 10px; z-index: 3; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 85%, transparent); color: var(--fg); font-size: 1.25rem; cursor: pointer; }
+.fs:hover { border-color: var(--accent); }
+.fs:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.viewer:fullscreen { height: 100vh; border-radius: 0; max-height: none; }
+</style>
+
+<div class="wrap" id="top">
+  <nav class="nav" aria-label="Seitennavigation"><b>Europa und der Stier</b><a href="#idee">Idee</a><a href="#lesen">Modell lesen</a><a href="#zahlen">Zahlen</a><a href="#quellen">Quellen</a></nav>
+  <header style="margin-top:28px">
+    <div class="eyebrow">Gender Pay Gap in Deutschland</div>
+    <h1>Europa und der Stier</h1>
+    <p class="lede">Eine eigene Figurengruppe: Der Stier steht für die Stundenlöhne der Männer, Europa für die der Frauen. Schneide die Figuren auf und sieh, wie hoch das Geld in ihnen steht. Wechsle die Kennzahl und die Stapel wachsen oder schrumpfen.</p>
+  </header>
+
+  <div class="bar">
+    <div class="grp" role="group" aria-label="Kennzahl wählen">
+      <button type="button" id="m-unber" aria-pressed="true">Unbereinigt · 16 %</button>
+      <button type="button" id="m-ber" aria-pressed="false">Bereinigt · 6 %</button>
+      <button type="button" id="m-am" aria-pressed="false">Arbeitsmarkt · 37 %</button>
+    </div>
+    <div class="grp">
+      <label for="cut">Schnitt</label>
+      <input type="range" id="cut" min="0" max="100" value="82" aria-label="Schnitt durch die Figuren">
+    </div>
+    <div class="grp" role="group" aria-label="Ansicht wählen">
+      <button type="button" id="v-seite" aria-pressed="true">Seite</button>
+      <button type="button" id="v-schraeg" aria-pressed="false">Schräg</button>
+      <button type="button" id="v-vorn" aria-pressed="false">Von vorn</button>
+      <button type="button" id="v-gesicht" aria-pressed="false">Gesicht</button>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <canvas id="gl" aria-label="3D-Modell von Europa auf dem Stier, aufgeschnitten und mit Münzen gefüllt" role="img"></canvas>
+    <button type="button" class="fs" id="fs" aria-label="Vollbild" title="Vollbild" hidden>⛶</button>
+    <div class="tag" id="tagE" hidden>−16 %</div>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+    <div class="status" id="status"><span id="stext">Modell wird berechnet …</span><div class="prog"><i id="prog"></i></div></div>
+  </div>
+  <p class="hint">Ziehen dreht die Gruppe, Mausrad oder zwei Finger zoomen. Der Regler Schnitt öffnet beide Figuren von der Seite. Bei jedem Schnitt ist der leere Teil über den Münzstapeln genauso groß wie die Lücke: zum Beispiel 16 % der Schnittfläche bei Europa.</p>
+
+  <dl class="readout" aria-live="polite">
+    <div><dt>Männer</dt><dd id="rM">27,05 € pro Stunde</dd></div>
+    <div><dt>Frauen</dt><dd id="rW">22,81 € pro Stunde</dd></div>
+    <div><dt>Es fehlen</dt><dd class="gapval" id="rG">4,24 € · 16 %</dd></div>
+  </dl>
+  <p class="sentence" id="sentence"></p>
+  <p class="what" id="what"></p>
+
+  <article>
+    <h2 id="idee">Die Idee dahinter</h2>
+    <p>Die griechische Überlieferung erzählt von Europa, einer Königstochter aus Phönizien. Herodot nennt sie als eine der Frauen, die in einer Kette gegenseitiger Raubzüge zwischen Hellas und Asien verschleppt wurden. Im Mythos selbst verliebt sich Zeus in sie und nähert sich ihr in Gestalt eines zahmen Stiers. Europa streichelt das Tier und setzt sich auf seinen Rücken. Der Stier erhebt sich und trägt sie über das Meer nach Kreta, wo sie Kinder von Zeus bekommt. Die Geschichte ist schon in Homers Ilias belegt und wurde später unter anderem von Ovid in den Metamorphosen erzählt.<sup><a href="#q15">15</a></sup> Dass ein Erdteil ihren Namen trägt, geht auf diesen Mythos zurück. Christine de Pizan schrieb 1405, Europa habe einem Drittel der Erde ihren Namen gegeben.<sup><a href="#q15">15</a></sup></p>
+    <p>Dieses Projekt nutzt das Bild als Vergleich. Europa steht für die Frauen, der Stier für die Männer. Beide tragen etwas, aber was sie am Ende ausgezahlt bekommen, ist nicht gleich. Das Modell ist ein aufgeschnittener Behälter: Der Stier ist bis zum Rand mit Münzen gefüllt, bei Europa reichen sie nur bis zu der Höhe, die dem Lohn der Frauen entspricht. So wird die Lücke sichtbar, ohne dass man eine Zahl lesen muss.</p>
+    <p>Warum Münzstapel und kein Balkendiagramm? Ein Balken zeigt zwei Längen, die man vergleicht. Ein Körper, der sich füllt, zeigt dagegen, wie viel „Platz“ fehlt. Die Münzen machen aus der Quote einen Betrag, den man sich vorstellen kann: Jeder Stapel steht für Stunden bezahlter Arbeit, und bei Europa bleibt ein Teil des Körpers leer, obwohl die Figur dieselbe Größe hat wie die des Stiers. Beide Figuren sind eigene Entwürfe für dieses Projekt.</p>
+    <div class="callout">Ein Hinweis zum Symbol: Im Mythos ist der Stier Zeus, also der Entführer. Hier steht er nur für die Vergleichsgruppe der Männer insgesamt. Die Zahlen beschreiben Durchschnitte und Strukturen, sie sind kein Vorwurf an einzelne Männer.</div>
+
+    <h2 id="lesen">So liest du das Modell</h2>
+    <ul>
+      <li><b>Der Schnitt:</b> Mit dem Regler öffnest du beide Figuren von der Seite. Innen siehst du, wie hoch das Geld steht.</li>
+      <li><b>Die Münzen</b> zeigen den Füllstand. Der Stier ist bis zum Rand gefüllt und steht für 100 %, also das Niveau der Männer. Bei Europa enden die Münzen tiefer. Der Unterschied ist die Lücke.</li>
+      <li><b>Die Marken neben dem Modell</b> geben die Werte in Euro an: oben der Stundenlohn der Männer (27,05 €) auf der Höhe, bis zu der der Stier gefüllt ist, darunter der Wert der Frauen auf der Höhe von Europas Münzen. Die rote Klammer dazwischen ist die Lücke, das Schild links nennt sie in Prozent. Die Marken folgen dem Schnitt und der gewählten Kennzahl.</li>
+      <li><b>Die drei Schalter</b> wechseln die Kennzahl. Unbereinigt vergleicht den Durchschnitt aller Frauen mit dem aller Männer. Bereinigt rechnet Unterschiede bei Tätigkeit, Qualifikation und Erwerbsbiografie heraus. Der Gender Gap Arbeitsmarkt bezieht zusätzlich Arbeitszeit und Erwerbsbeteiligung ein.</li>
+    </ul>
+    <p>Der Füllstand von Europa folgt den Zahlen: 22,81 € geteilt durch 27,05 € ergeben rund 84 %. Beim bereinigten Wert sind es 94 %, beim Gender Gap Arbeitsmarkt 63 %. Weil die Lücke von 6 % klein ist, fällt sie im Modell entsprechend knapp aus.</p>
+    <p></p>
+
+    <h2 id="zahlen">Die Zahlen im Detail</h2>
+    <h3>Wie die Zahlen entstehen</h3>
+    <p>Alle drei Kennzahlen im Modell stammen vom Statistischen Bundesamt. Der unbereinigte Gender Pay Gap stellt den durchschnittlichen Bruttostundenverdienst der Frauen dem der Männer ohne jede Anpassung gegenüber. Datengrundlage ist der Berichtsmonat April. Seit 2022 wird die Auswertung jährlich auf Basis der monatlichen Verdiensterhebung gemacht. Zuvor stützte sich Destatis auf die vierjährliche Verdienststrukturerhebung und schrieb die Ergebnisse für die Zwischenjahre fort.<sup><a href="#q1">1</a></sup></p>
+    <p>Die Abgrenzung folgt den Vorgaben von Eurostat, damit die Werte europaweit vergleichbar sind: Einbezogen sind die Wirtschaftszweigabschnitte B bis S ohne die öffentliche Verwaltung (Abschnitt O), und Betriebe von Unternehmen mit weniger als zehn Beschäftigten bleiben außen vor.<sup><a href="#q1">1</a></sup> Der bereinigte Wert entsteht anders: Destatis schätzt ein Modell, das den Verdienstunterschied auf Merkmale wie Tätigkeit, Qualifikation und Erwerbsbiografie zurückführt. Was das Modell nicht erklären kann, bleibt als bereinigter Gender Pay Gap übrig.<sup><a href="#q1">1</a></sup></p>
+    <h3>Der unbereinigte Gender Pay Gap: 16 %</h3>
+    <p>Frauen verdienten 2025 in Deutschland brutto im Durchschnitt 22,81 € pro Stunde, Männer 27,05 €. Das sind 4,24 € Unterschied oder 16 %. Gegenüber dem Vorjahr hat sich der Wert nicht verändert.<sup><a href="#q1">1</a></sup> 2024 war er von 18 % auf 16 % gesunken, der stärkste Rückgang seit Beginn der Berechnung im Jahr 2006.<sup><a href="#q3">3</a></sup> Für 2006 nennen Medienberichte einen Wert von 23 %.<sup><a href="#q12">12</a></sup> Wegen eines Wechsels der Datenquelle im Jahr 2022 sind die Werte vor und nach 2022 nur eingeschränkt vergleichbar.<sup><a href="#q4">4</a></sup></p>
+    <p>Berechnet wird der Wert nach der Definition von Eurostat, auf Basis des Berichtsmonats April. Einbezogen sind Unternehmen mit mindestens zehn Beschäftigten. Die öffentliche Verwaltung ist in dieser Rechnung ausgenommen. Bezieht man sie ein, liegt der Wert bei 15 %.<sup><a href="#q1">1</a></sup> Die Bundesregierung hat sich laut Destatis das Ziel gesetzt, die Lücke bis 2030 auf 10 % zu senken.<sup><a href="#q4">4</a></sup></p>
+
+    <h3>Woher kommt der Unterschied?</h3>
+    <p>Destatis kann rund 60 % der Lücke mit den verfügbaren Merkmalen erklären, das sind 2,53 € von 4,24 €. Den größten Einzelposten bildet die Teilzeit mit 19 % (0,81 €). Frauen arbeiten häufiger in Teilzeit, und das geht im Schnitt mit niedrigeren Stundenverdiensten einher. Auf Branche und Beruf entfallen 18 % (0,75 €), auf das Anforderungsniveau der Stelle 13 % (0,55 €).<sup><a href="#q1">1</a></sup> Der Rest der erklärbaren Merkmale (0,42 €) ergibt sich als Differenz.</p>
+    <p>Die übrigen 40 % (1,71 €) lassen sich nicht erklären. Das ist der bereinigte Gender Pay Gap von 6 %: So viel weniger verdienen Frauen im Schnitt auch bei vergleichbarer Tätigkeit, Qualifikation und Erwerbsbiografie. Destatis bezeichnet diesen Wert als Obergrenze für eine mögliche Verdienstdiskriminierung, weil wichtige Einflüsse wie Erwerbsunterbrechungen nicht erfasst werden. Der Wert dürfte also ohne diese Lücke in den Daten kleiner ausfallen.<sup><a href="#q1">1</a></sup><sup><a href="#q3">3</a></sup></p>
+    <p>Wichtig für die Einordnung: Der unbereinigte Wert zeigt laut Destatis auch strukturelle Unterschiede und Zugangshürden von Frauen auf dem Arbeitsmarkt.<sup><a href="#q3">3</a></sup> Ob man die erklärten 60 % als „gerechtfertigt“ oder als Folge ungleicher Bedingungen versteht, ist eine Bewertungsfrage. Die Statistik beantwortet sie nicht.</p>
+
+    <h3>Osten, Westen, öffentlicher Dienst</h3>
+    <p>Der unbereinigte Gap lag 2025 im Osten bei 5 % und im Westen einschließlich Berlin bei 17 %. Der bereinigte Gap zeigt das umgekehrte Bild: 6 % im Westen, 9 % im Osten. Im öffentlichen Dienst (hier: öffentliche Verwaltung sowie Erziehung und Unterricht) betrug der unbereinigte Wert 4 %, in der Privatwirtschaft 17 %.<sup><a href="#q1">1</a></sup> Als Grund für das bessere Abschneiden des Ostens nennt Destatis, dass Frauen dort häufiger in Vollzeit arbeiten.<sup><a href="#q2">2</a></sup></p>
+
+    <h3>Der Gender Gap Arbeitsmarkt: 37 %</h3>
+    <p>Der Stundenlohn ist nur ein Teil des Bildes. Der Gender Gap Arbeitsmarkt fasst drei Lücken zusammen: beim Stundenverdienst (16 %), bei der bezahlten Arbeitszeit pro Monat (Gender Hours Gap, 18 %) und bei der Erwerbsbeteiligung (Gender Employment Gap, 8 %). Zusammen ergibt das 37 %, so viel wie im Vorjahr. Im Osten liegt der Wert bei 22 %, im Westen bei 39 %.<sup><a href="#q2">2</a></sup> Zur Arbeitszeit: 2024 waren Frauen im Schnitt 122 Stunden im Monat bezahlt tätig, Männer 149 Stunden.<sup><a href="#q10">10</a></sup></p>
+    <p>Eine eigene Gegenprobe: Multipliziert man die Anteile, die Frauen jeweils erreichen (0,84 · 0,82 · 0,92), kommt man auf rund 0,63. Das passt zur Lücke von 37 %. Es ist eine eigene Rechnung, keine Angabe von Destatis.</p>
+
+    <h3>Equal Pay Day</h3>
+    <p>Der Equal Pay Day lag 2026 auf dem 27. Februar. 16 % von 365 Tagen sind 58 Tage, und der 58. Tag des Jahres ist der 27. Februar.<sup><a href="#q8">8</a></sup><sup><a href="#q9">9</a></sup> Symbolisch arbeiten Frauen bis zu diesem Tag unbezahlt, während Männer seit dem 1. Januar Lohn erhalten. Die Aktion wird in Deutschland seit 2008 begangen, das Bundesfamilienministerium fördert die Kampagne des Vereins Business and Professional Women (BPW) Germany. Das Motto 2026 lautete „equal pay every day“.<sup><a href="#q7">7</a></sup><sup><a href="#q13">13</a></sup> Auf EU-Ebene fiel der Equal Pay Day 2026 auf den 20. November.<sup><a href="#q6">6</a></sup></p>
+
+    <h3>Deutschland im europäischen Vergleich</h3>
+    <p>Nach Eurostat verdienten Frauen in der EU 2023 im Schnitt 12,0 % weniger pro Stunde als Männer. Am größten war der Abstand in Lettland (19,0 %), am kleinsten in Luxemburg, wo Frauen mit minus 0,9 % sogar leicht mehr verdienten.<sup><a href="#q5">5</a></sup> Für Deutschland weist die Eurostat-Reihe 2023 einen Wert von 18 % aus, also deutlich über dem EU-Schnitt.<sup><a href="#q14">14</a></sup> Für 2024 berichten Medien unter Berufung auf Eurostat und die EU-Kommission einen EU-Wert von 11,1 %.<sup><a href="#q11">11</a></sup> Eurostat revidiert die Reihe laufend, frühere Fassungen nennen deshalb leicht abweichende Werte. EU-Zahlen sind daher immer mit Berichtsjahr zu lesen.</p>
+
+    <h3>Was sich rechtlich ändert: Entgelttransparenz</h3>
+    <p>Gleiches Entgelt für Männer und Frauen bei gleicher oder gleichwertiger Arbeit ist seit Langem Rechtsgrundsatz in der EU. Er steht in Artikel 157 des Vertrags über die Arbeitsweise der Europäischen Union und gilt unmittelbar.<sup><a href="#q16">16</a></sup> Die EU-Entgelttransparenzrichtlinie (2023/970) soll ihn durchsetzbarer machen. Ihre Umsetzungsfrist lief am 7. Juni 2026 ab. Deutschland hat die Richtlinie bisher nicht in nationales Recht überführt, bis dahin gilt das Entgelttransparenzgesetz von 2017 weiter.<sup><a href="#q16">16</a></sup><sup><a href="#q17">17</a></sup></p>
+    <p>Die Richtlinie sieht unter anderem vor: Alle Beschäftigten sollen Auskunft über Entgeltniveaus verlangen können, die der Arbeitgeber innerhalb von zwei Monaten beantworten muss. Heute gilt dieser Anspruch erst ab mehr als 200 Beschäftigten. Arbeitgeber ab 100 Beschäftigten sollen Berichte über ihre Entgeltlücken vorlegen, gestaffelt nach Betriebsgröße, bisher gilt die Berichtspflicht nur für Unternehmen mit mehr als 500 Beschäftigten, die einen Lagebericht erstellen. Außerdem soll der Arbeitgeber beweisen müssen, dass keine Diskriminierung vorliegt, und Bewerbende dürfen nicht nach dem bisherigen Gehalt gefragt werden.<sup><a href="#q17">17</a></sup> Der Stand der deutschen Umsetzung ist nach Angaben der genannten Quelle der von Oktober 2026. Ein Gesetzentwurf lag zu diesem Zeitpunkt nicht vor.</p>
+
+    <h2>Was die Zahlen nicht sagen</h2>
+    <ul>
+      <li><b>„Gleiche Arbeit, weniger Geld“</b> trifft nur auf den bereinigten Wert von 6 % zu, und auch dort nur als Obergrenze. Der unbereinigte Wert vergleicht Durchschnitte über alle Berufe und Arbeitszeiten hinweg.</li>
+      <li><b>Stundenverdienst ist nicht Jahreseinkommen.</b> Weil Frauen weniger Stunden bezahlt arbeiten, fällt die Lücke beim Monats- oder Jahreseinkommen größer aus. Dafür steht der Gender Gap Arbeitsmarkt.</li>
+      <li><b>Die Stichprobe</b> ist der Monat April. Kleine Betriebe unter zehn Beschäftigten und die öffentliche Verwaltung sind im Hauptwert nicht enthalten.</li>
+      <li><b>Durchschnitte</b> sagen nichts über den einzelnen Fall. Es gibt Branchen und Betriebe mit größeren und mit keinen Unterschieden.</li>
+      <li><b>Aktualität:</b> Die hier verwendeten Werte gelten für das Berichtsjahr 2025 und wurden im Dezember 2025 veröffentlicht.</li>
+    </ul>
+
+    <h2 id="quellen">Quellen</h2>
+    <ol class="sources">
+      <li id="q1">Statistisches Bundesamt, Pressemitteilung Nr. 453 vom 16. Dezember 2025, „Gender Pay Gap 2025 unverändert bei 16 %“. <span class="stag">Primärquelle</span><br><a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/12/PD25_453_621.html">destatis.de/…/PD25_453_621.html</a></li>
+      <li id="q2">Statistisches Bundesamt, Pressemitteilung Nr. 064 (Februar 2026), „Gender Gap Arbeitsmarkt 2025 unverändert bei 37 %“. <span class="stag">Primärquelle</span><br><a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/02/PD26_064_621.html">destatis.de/…/PD26_064_621.html</a></li>
+      <li id="q3">Statistisches Bundesamt, Pressemitteilung Nr. 056 vom 13. Februar 2025, Gender Pay Gap 2024. <span class="stag">Primärquelle</span><br><a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2025/02/PD25_056_621.html">destatis.de/…/PD25_056_621.html</a></li>
+      <li id="q4">Statistisches Bundesamt, Qualität der Arbeit: Gender Pay Gap (englische Seite, Stand Berichtsjahr 2024, enthält das Regierungsziel von 10 % bis 2030 und den Hinweis zum Quellenwechsel 2022). <span class="stag">Primärquelle</span><br><a href="https://destatis.de/EN/Themes/Labour/Labour-Market/Quality-Employment/Dimension1/1_5_GenderPayGap.html">destatis.de/EN/…/1_5_GenderPayGap.html</a></li>
+      <li id="q5">Eurostat, Statistics Explained: Gender pay gap statistics (Daten 2023, Abruf März 2025). <span class="stag">Primärquelle</span><br><a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Gender_pay_gap_statistics">ec.europa.eu/eurostat/…/Gender_pay_gap_statistics</a></li>
+      <li id="q6">Europäische Kommission, Equal Pay Day (EU-Termin 20. November 2026). <span class="stag">Primärquelle</span><br><a href="https://commission.europa.eu/policies/justice-and-fundamental-rights/gender-equality/equal-pay/equal-pay-day_en">commission.europa.eu/…/equal-pay-day_en</a></li>
+      <li id="q7">Bundesfamilienministerium, Meldung zum Start der Equal-Pay-Day-Kampagne 2026 (Termin 27. Februar 2026, Förderung seit 2008). <span class="stag">Primärquelle</span><br><a href="https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/alle-meldungen/dr-petra-bahr-startet-kampagne-zum-equal-pay-day-2026-270344">bmbfsfj.bund.de/…/equal-pay-day-2026-270344</a></li>
+      <li id="q8">Technische Universität Dresden, Gleichstellungsbeauftragte: „Am 27. Februar 2026 ist Equal Pay Day“ (16 % von 365 Tagen = 58 Tage). <span class="stag">Sekundärquelle</span><br><a href="https://tu-dresden.de/tu-dresden/organisation/gremien-und-beauftragte/beauftragte/gleichstellungsbeauftragte/news-1/am-27-februar-2026-ist-equal-pay-day">tu-dresden.de/…/am-27-februar-2026-ist-equal-pay-day</a></li>
+      <li id="q9">Deutscher Gewerkschaftsbund, „Equal Pay Day – mit Tarifvertrag zu höheren Löhnen!“ <span class="stag">Sekundärquelle</span><br><a href="https://www.dgb.de/aktuelles/news/equal-pay-day-mit-tarifvertrag-zu-hoeheren-loehnen/">dgb.de/…/equal-pay-day-mit-tarifvertrag-zu-hoeheren-loehnen</a></li>
+      <li id="q10">Der Betrieb, „Gender Pay Gap wird kleiner“ vom 13. Februar 2025 (Monatsverdienste und Arbeitsstunden 2024, nach Destatis). <span class="stag">Sekundärquelle</span><br><a href="https://der-betrieb.de/meldungen/gender-pay-gap-wird-kleiner/">der-betrieb.de/meldungen/gender-pay-gap-wird-kleiner</a></li>
+      <li id="q11">Brussels Times, „EU gender pay gap exposed as women earn 11.1% less than men“ (nach Eurostat und EU-Kommission). <span class="stag">Sekundärquelle</span><br><a href="https://www.brusselstimes.com/2179572/eu-gender-pay-gap-exposed-as-women-earn-11-1-less-than-men">brusselstimes.com/…/eu-gender-pay-gap-exposed</a></li>
+      <li id="q12">Textilwirtschaft, „So groß ist die Lohnlücke zwischen Frauen und Männern“ (Verweis auf 23 % im Jahr 2006, Vorjahresvergleich 2024 und 2025). <span class="stag">Sekundärquelle</span><br><a href="https://www.textilwirtschaft.de/fashion-management/so-gross-ist-die-lohnluecke-zwischen-frauen-und-maennern-77590">textilwirtschaft.de/…/77590</a></li>
+      <li id="q13">Haufe, „Equal Pay Day“ (Begehung seit 2008, damalige Lücke 23 %). <span class="stag">Sekundärquelle</span><br><a href="https://www.haufe.de/personal/hr-management/equal-pay-day-rote-zahlen-auf-dem-konto-vieler-frauen_80_343732.html">haufe.de/…/equal-pay-day-rote-zahlen-auf-dem-konto-vieler-frauen_80_343732.html</a></li>
+      <li id="q14">Statistisches Bundesamt, Europa-Seite zum Gender Pay Gap (Eurostat-Reihe, Deutschland 2023: 18 %). <span class="stag">Primärquelle</span><br><a href="https://www.destatis.de/Europa/EN/Topic/Population-Labour-Social-Issues/Labour-market/gender_pay_gap.htm">destatis.de/Europa/EN/…/gender_pay_gap.htm</a></li>
+      <li id="q15">Bundeszentrale für politische Bildung, Europalexikon: „Mythos Europa“ (Herodot, Ilias, Raub durch Zeus als Stier, Christine de Pizan 1405). <span class="stag">Primärquelle</span><br><a href="https://www.bpb.de/nachschlagen/lexika/das-europalexikon/177121/mythos-europa">bpb.de/…/mythos-europa</a></li>
+      <li id="q16">Heuking Kühn Lüer Wojtek, „EU-Entgelttransparenzrichtlinie – Folgen der nicht fristgerechten Umsetzung in nationales Recht zum 7. Juni 2026“ (30. Juni 2026). <span class="stag">Sekundärquelle</span><br><a href="https://www.heuking.de/de/news-events/newsletter-fachbeitraege/artikel/eu-entgelttransparenzrichtlinie-folgen-der-nicht-fristgerechten-umsetzung-in-nationales-recht-zum-7-juni-2026.html">heuking.de/…/eu-entgelttransparenzrichtlinie-folgen-der-nicht-fristgerechten-umsetzung</a></li>
+      <li id="q17">Gleichstellungakademie, „Entgelttransparenzgesetz: Aktueller Stand“ (Oktober 2026; Pflichten nach Richtlinie und geltendem Gesetz). <span class="stag">Sekundärquelle</span><br><a href="https://www.gleichstellungakademie.de/entgelttransparenzgesetz-aktueller-stand/">gleichstellungakademie.de/…/entgelttransparenzgesetz-aktueller-stand</a></li>
+    </ol>
+  </article>
+
+  <footer class="foot">Gender Pay Gap · Daten: Statistisches Bundesamt, Berichtsjahr 2025 · Recherchestand November 2026 · <a href="#top">nach oben</a></footer>
+</div>
+
+<script>
+/* Eigene, prozedurale Figurengruppe: Stier und Europa als Distanzfelder, Netz per Surface Nets.
+   Einheiten in Metern, x = vorwärts, y = oben, z = Seite (Kamera schaut von +z). */
+
+function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+function smoothstep(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+function smin(a, b, k) { var h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; }
+function smax(a, b, k) { return -smin(-a, -b, k); }
+
+function rotInv(rx, ry, rz) {
+  var cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry), cz = Math.cos(rz), sz = Math.sin(rz);
+  var r00 = cz * cy, r01 = cz * sy * sx - sz * cx, r02 = cz * sy * cx + sz * sx;
+  var r10 = sz * cy, r11 = sz * sy * sx + cz * cx, r12 = sz * sy * cx - cz * sx;
+  var r20 = -sy, r21 = cy * sx, r22 = cy * cx;
+  return [r00, r10, r20, r01, r11, r21, r02, r12, r22];
+}
+
+function ell(cx, cy, cz, rx, ry, rz, o) {
+  o = o || {};
+  var M = (o.rx || o.ry || o.rz) ? rotInv(o.rx || 0, o.ry || 0, o.rz || 0) : null;
+  var R = Math.max(rx, ry, rz), minr = Math.min(rx, ry, rz);
+  var i2x = 1 / (rx * rx), i2y = 1 / (ry * ry), i2z = 1 / (rz * rz);
+  var fn = function (x, y, z) {
+    var dx = x - cx, dy = y - cy, dz = z - cz;
+    if (M) {
+      var qx = M[0] * dx + M[1] * dy + M[2] * dz, qy = M[3] * dx + M[4] * dy + M[5] * dz, qz = M[6] * dx + M[7] * dy + M[8] * dz;
+      dx = qx; dy = qy; dz = qz;
+    }
+    var k0 = Math.sqrt(dx * dx * i2x + dy * dy * i2y + dz * dz * i2z);
+    var k1 = Math.sqrt(dx * dx * i2x * i2x + dy * dy * i2y * i2y + dz * dz * i2z * i2z);
+    if (k1 < 1e-9) return -minr;
+    return k0 * (k0 - 1) / k1;
+  };
+  return { fn: fn, bb: [cx - R, cy - R, cz - R, cx + R, cy + R, cz + R] };
+}
+
+function sph(cx, cy, cz, r) {
+  return {
+    fn: function (x, y, z) { var dx = x - cx, dy = y - cy, dz = z - cz; return Math.sqrt(dx * dx + dy * dy + dz * dz) - r; },
+    bb: [cx - r, cy - r, cz - r, cx + r, cy + r, cz + r]
+  };
+}
+
+function rcone(ax, ay, az, bx, by, bz, r1, r2) {
+  var bax = bx - ax, bay = by - ay, baz = bz - az;
+  var l2 = bax * bax + bay * bay + baz * baz, rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1 / l2;
+  var sg = Math.sign(rr), rr2 = rr * rr, rm = Math.max(r1, r2);
+  var fn = function (x, y, z) {
+    var pax = x - ax, pay = y - ay, paz = z - az;
+    var yy = pax * bax + pay * bay + paz * baz, zz = yy - l2;
+    var qx = pax * l2 - bax * yy, qy = pay * l2 - bay * yy, qz = paz * l2 - baz * yy;
+    var x2 = qx * qx + qy * qy + qz * qz, y2 = yy * yy * l2, z2 = zz * zz * l2;
+    var k = sg * rr2 * x2;
+    if (Math.sign(zz) * a2 * z2 > k) return Math.sqrt(x2 + z2) * il2 - r2;
+    if (Math.sign(yy) * a2 * y2 < k) return Math.sqrt(x2 + y2) * il2 - r1;
+    return (Math.sqrt(x2 * a2 * il2) + yy * rr) * il2 - r1;
+  };
+  return { fn: fn, bb: [Math.min(ax, bx) - rm, Math.min(ay, by) - rm, Math.min(az, bz) - rm, Math.max(ax, bx) + rm, Math.max(ay, by) + rm, Math.max(az, bz) + rm] };
+}
+
+function torus(cx, cy, cz, R, r, o) {
+  o = o || {};
+  var M = (o.rx || o.ry || o.rz) ? rotInv(o.rx || 0, o.ry || 0, o.rz || 0) : null;
+  var B = R + r;
+  var fn = function (x, y, z) {
+    var dx = x - cx, dy = y - cy, dz = z - cz;
+    if (M) {
+      var qx = M[0] * dx + M[1] * dy + M[2] * dz, qy = M[3] * dx + M[4] * dy + M[5] * dz, qz = M[6] * dx + M[7] * dy + M[8] * dz;
+      dx = qx; dy = qy; dz = qz;
+    }
+    var q = Math.sqrt(dx * dx + dz * dz) - R;
+    return Math.sqrt(q * q + dy * dy) - r;
+  };
+  return { fn: fn, bb: [cx - B, cy - B, cz - B, cx + B, cy + B, cz + B] };
+}
+
+function custom(fn, bb) { return { fn: fn, bb: bb }; }
+function disp(p, g, pad) {
+  var f0 = p.fn, e = pad || 0.02;
+  return { fn: function (x, y, z) { return f0(x, y, z) + g(x, y, z); }, bb: [p.bb[0] - e, p.bb[1] - e, p.bb[2] - e, p.bb[3] + e, p.bb[4] + e, p.bb[5] + e] };
+}
+function roundBox(cx, cy, cz, hx, hy, hz, r) {
+  return custom(function (x, y, z) {
+    var qx = Math.abs(x - cx) - hx + r, qy = Math.abs(y - cy) - hy + r, qz = Math.abs(z - cz) - hz + r;
+    return Math.sqrt(Math.pow(Math.max(qx, 0), 2) + Math.pow(Math.max(qy, 0), 2) + Math.pow(Math.max(qz, 0), 2)) + Math.min(Math.max(qx, qy, qz), 0) - r;
+  }, [cx - hx, cy - hy, cz - hz, cx + hx, cy + hy, cz + hz]);
+}
+
+function Field(b, h) {
+  this.h = h; this.x0 = b[0]; this.y0 = b[1]; this.z0 = b[2];
+  this.nx = Math.ceil((b[3] - b[0]) / h) + 1; this.ny = Math.ceil((b[4] - b[1]) / h) + 1; this.nz = Math.ceil((b[5] - b[2]) / h) + 1;
+  this.f = new Float32Array(this.nx * this.ny * this.nz).fill(0.5);
+}
+Field.prototype.apply = function (p, ks, sign) {
+  var m = ks + 0.035, h = this.h, nx = this.nx, ny = this.ny, nz = this.nz, f = this.f, fn = p.fn, bb = p.bb;
+  var i0 = Math.max(0, Math.floor((bb[0] - m - this.x0) / h)), i1 = Math.min(nx - 1, Math.ceil((bb[3] + m - this.x0) / h));
+  var j0 = Math.max(0, Math.floor((bb[1] - m - this.y0) / h)), j1 = Math.min(ny - 1, Math.ceil((bb[4] + m - this.y0) / h));
+  var l0 = Math.max(0, Math.floor((bb[2] - m - this.z0) / h)), l1 = Math.min(nz - 1, Math.ceil((bb[5] + m - this.z0) / h));
+  for (var l = l0; l <= l1; l++) {
+    var z = this.z0 + l * h;
+    for (var j = j0; j <= j1; j++) {
+      var y = this.y0 + j * h, idx = i0 + nx * (j + ny * l);
+      for (var i = i0; i <= i1; i++, idx++) {
+        var d = fn(this.x0 + i * h, y, z), c = f[idx];
+        f[idx] = sign > 0 ? smin(c, d, ks) : smax(c, -d, ks);
+      }
+    }
+  }
+};
+Field.prototype.add = function (p, k) { this.apply(p, k === undefined ? 0.03 : k, 1); };
+Field.prototype.sub = function (p, k) { this.apply(p, k === undefined ? 0.01 : k, -1); };
+
+function sampleF(F, x, y, z) {
+  var u = (x - F.x0) / F.h, v = (y - F.y0) / F.h, w = (z - F.z0) / F.h;
+  if (u < 0 || v < 0 || w < 0 || u >= F.nx - 1 || v >= F.ny - 1 || w >= F.nz - 1) return 0.5;
+  var i = u | 0, j = v | 0, k = w | 0, fu = u - i, fv = v - j, fw = w - k, nx = F.nx, nxy = F.nx * F.ny, f = F.f;
+  var idx = i + nx * j + nxy * k;
+  var a = f[idx] * (1 - fu) + f[idx + 1] * fu, b = f[idx + nx] * (1 - fu) + f[idx + nx + 1] * fu;
+  var c = f[idx + nxy] * (1 - fu) + f[idx + nxy + 1] * fu, d = f[idx + nxy + nx] * (1 - fu) + f[idx + nxy + nx + 1] * fu;
+  return (a * (1 - fv) + b * fv) * (1 - fw) + (c * (1 - fv) + d * fv) * fw;
+}
+
+/* Entfernt aus FE alles, was tief im Stier steckt: im Schnitt bleibt so nur ein Umriss */
+function carve(FE, FB, margin) {
+  var nx = FE.nx, ny = FE.ny, nz = FE.nz, h = FE.h, f = FE.f;
+  for (var k = 0; k < nz; k++) for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+    var sb = sampleF(FB, FE.x0 + i * h, FE.y0 + j * h, FE.z0 + k * h);
+    if (sb < 0.45) { var idx = i + nx * (j + ny * k), v = -(sb + margin); if (v > f[idx]) f[idx] = v; }
+  }
+}
+
+function surfaceNets(F) {
+  var nx = F.nx, ny = F.ny, nz = F.nz, f = F.f, nxy = nx * ny, h = F.h;
+  var cellV = new Int32Array(nx * ny * nz).fill(-1);
+  var pos = [];
+  var cx = [0, 1, 0, 1, 0, 1, 0, 1], cy = [0, 0, 1, 1, 0, 0, 1, 1], cz = [0, 0, 0, 0, 1, 1, 1, 1];
+  var E = [0, 1, 2, 3, 4, 5, 6, 7, 0, 2, 1, 3, 4, 6, 5, 7, 0, 4, 1, 5, 2, 6, 3, 7];
+  var v = new Float32Array(8), nv = 0, i, j, k, c, e;
+  for (k = 0; k < nz - 1; k++) for (j = 0; j < ny - 1; j++) {
+    var idx = nx * (j + ny * k);
+    for (i = 0; i < nx - 1; i++, idx++) {
+      v[0] = f[idx]; v[1] = f[idx + 1]; v[2] = f[idx + nx]; v[3] = f[idx + nx + 1];
+      v[4] = f[idx + nxy]; v[5] = f[idx + nxy + 1]; v[6] = f[idx + nxy + nx]; v[7] = f[idx + nxy + nx + 1];
+      var mask = 0;
+      for (c = 0; c < 8; c++) if (v[c] < 0) mask |= 1 << c;
+      if (mask === 0 || mask === 255) continue;
+      var sx = 0, sy = 0, sz = 0, cnt = 0;
+      for (e = 0; e < 12; e++) {
+        var a = E[2 * e], b = E[2 * e + 1], va = v[a], vb = v[b];
+        if ((va < 0) !== (vb < 0)) {
+          var t = va / (va - vb);
+          sx += cx[a] + t * (cx[b] - cx[a]); sy += cy[a] + t * (cy[b] - cy[a]); sz += cz[a] + t * (cz[b] - cz[a]); cnt++;
+        }
+      }
+      pos.push(F.x0 + (i + sx / cnt) * h, F.y0 + (j + sy / cnt) * h, F.z0 + (k + sz / cnt) * h);
+      cellV[idx] = nv++;
+    }
+  }
+  var tri = [];
+  function quad(a, b, c2, d, inLow) {
+    if (a < 0 || b < 0 || c2 < 0 || d < 0) return;
+    if (inLow) tri.push(a, b, c2, a, c2, d); else tri.push(a, c2, b, a, d, c2);
+  }
+  for (k = 1; k < nz - 1; k++) for (j = 1; j < ny - 1; j++) {
+    var id = 1 + nx * (j + ny * k);
+    for (i = 1; i < nx - 1; i++, id++) {
+      var inA = f[id] < 0;
+      if (inA !== (f[id + 1] < 0)) quad(cellV[id - nx - nxy], cellV[id - nxy], cellV[id], cellV[id - nx], inA);
+      if (inA !== (f[id + nx] < 0)) quad(cellV[id - 1 - nxy], cellV[id - 1], cellV[id], cellV[id - nxy], inA);
+      if (inA !== (f[id + nxy] < 0)) quad(cellV[id - 1 - nx], cellV[id - nx], cellV[id], cellV[id - 1], inA);
+    }
+  }
+  cellV = null;
+  var P = new Float32Array(pos), N = new Float32Array(pos.length), n = nv, ee = h * 0.8;
+  for (i = 0; i < n; i++) {
+    var x = P[3 * i], y = P[3 * i + 1], z = P[3 * i + 2];
+    for (var it = 0; it < 2; it++) {
+      var gx = sampleF(F, x + ee, y, z) - sampleF(F, x - ee, y, z), gy = sampleF(F, x, y + ee, z) - sampleF(F, x, y - ee, z), gz = sampleF(F, x, y, z + ee) - sampleF(F, x, y, z - ee);
+      var gl = Math.sqrt(gx * gx + gy * gy + gz * gz) || 1;
+      gx /= gl; gy /= gl; gz /= gl;
+      if (it === 0) { var d0 = sampleF(F, x, y, z); if (Math.abs(d0) < h * 1.5) { x -= gx * d0 * 0.8; y -= gy * d0 * 0.8; z -= gz * d0 * 0.8; } }
+      else { N[3 * i] = gx; N[3 * i + 1] = gy; N[3 * i + 2] = gz; }
+    }
+    P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
+  }
+  return { pos: P, nrm: N, idx: new Uint32Array(tri), ao: new Float32Array(n).fill(1) };
+}
+
+function bakeAO(mesh, fields) {
+  var P = mesh.pos, N = mesh.nrm, n = P.length / 3, hs = [0.02, 0.05, 0.1, 0.2, 0.34], ws = [1, 0.8, 0.6, 0.4, 0.25], sw = 3.05;
+  for (var i = 0; i < n; i++) {
+    var occ = 0;
+    for (var s = 0; s < hs.length; s++) {
+      var x = P[3 * i] + N[3 * i] * hs[s], y = P[3 * i + 1] + N[3 * i + 1] * hs[s], z = P[3 * i + 2] + N[3 * i + 2] * hs[s], d = 9;
+      for (var q = 0; q < fields.length; q++) d = Math.min(d, sampleF(fields[q], x, y, z));
+      occ += ws[s] * clamp((hs[s] - d) / hs[s], 0, 1);
+    }
+    mesh.ao[i] = 1 - 0.85 * clamp(occ / sw, 0, 1);
+  }
+}
+
+/* Weicher Schlagschatten pro Vertex: Strahl Richtung Licht durch die Felder */
+function bakeShadow(mesh, fields, L, steps) {
+  var P = mesh.pos, N = mesh.nrm, n = P.length / 3, sh = new Float32Array(n), ll = Math.hypot(L[0], L[1], L[2]);
+  var lx = L[0] / ll, ly = L[1] / ll, lz = L[2] / ll;
+  for (var i = 0; i < n; i++) {
+    var ox = P[3 * i] + N[3 * i] * 0.02, oy = P[3 * i + 1] + N[3 * i + 1] * 0.02, oz = P[3 * i + 2] + N[3 * i + 2] * 0.02;
+    var res = 1, t = 0.04;
+    for (var s = 0; s < steps && t < 3.2; s++) {
+      var x = ox + lx * t, y = oy + ly * t, z = oz + lz * t, d = 9;
+      for (var q = 0; q < fields.length; q++) d = Math.min(d, sampleF(fields[q], x, y, z));
+      if (d < 0.002) { res = 0; break; }
+      res = Math.min(res, 7 * d / t);
+      t += clamp(d, 0.03, 0.2);
+    }
+    sh[i] = res * res * (3 - 2 * res);
+  }
+  mesh.sh = sh;
+}
+
+/* ---------------- Sockel ---------------- */
+function buildPlinth(h) {
+  var F = new Field([-1.95, -0.36, -1.05, 2.55, 0.03, 1.05], h);
+  F.add(roundBox(0.3, -0.24, 0, 2.15, 0.11, 0.95, 0.05), 0.02);
+  F.add(disp(roundBox(0.3, -0.07, 0, 2.0, 0.07, 0.80, 0.045), function (x, y, z) { return 0.008 * Math.sin(x * 11 + z * 3) * smoothstep(-0.06, -0.01, y) * 0; }), 0.02);
+  F.add(roundBox(0.3, -0.135, 0, 2.05, 0.03, 0.85, 0.02), 0.02);
+  return F;
+}
+
+/* ---------------- Stier ---------------- */
+function hoof(F, x, y, z, tilt) {
+  for (var s = -1; s <= 1; s += 2) F.add(ell(x + 0.035, y + 0.042, z + s * 0.026, 0.07, 0.044, 0.027, { rz: tilt || 0.1 }), 0.012);
+}
+function chain(F, pts, k) {
+  for (var i = 0; i < pts.length - 1; i++) { var a = pts[i], b = pts[i + 1]; F.add(rcone(a[0], a[1], a[2], b[0], b[1], b[2], a[3], b[3]), k === undefined ? 0.035 : k); }
+}
+
+function buildBull(h) {
+  var F = new Field([-1.55, -0.03, -0.64, 2.08, 1.84, 0.64], h), s;
+  var ribs = function (x, y, z) {
+    return 0.008 * Math.sin(x * 30 + y * 2.5) * smoothstep(0.26, 0.40, Math.abs(z)) * smoothstep(0.78, 1.0, y) * (1 - smoothstep(1.36, 1.5, y)) * smoothstep(-0.55, -0.25, x) * (1 - smoothstep(0.5, 0.8, x));
+  };
+  F.add(disp(ell(-0.05, 1.12, 0, 1.0, 0.44, 0.40), ribs), 0.12);
+  F.add(ell(-0.80, 1.12, 0, 0.42, 0.44, 0.37), 0.16);
+  F.add(ell(0.62, 1.08, 0, 0.50, 0.46, 0.38), 0.16);
+  F.add(ell(0.50, 1.42, 0, 0.40, 0.20, 0.22, { rz: -0.1 }), 0.15);
+  F.add(ell(0.05, 0.90, 0, 0.8, 0.17, 0.32), 0.14);
+  /* Hals, Wamme */
+  var wr = function (x, y, z) { return 0.007 * Math.sin(x * 38 + z * 5) * smoothstep(1.22, 0.98, y); };
+  F.add(disp(rcone(0.82, 1.22, 0, 1.28, 1.12, 0, 0.34, 0.27), wr), 0.12);
+  F.add(disp(ell(1.0, 0.82, 0, 0.40, 0.12, 0.09), function (x, y, z) { return 0.006 * Math.sin(x * 34); }), 0.1);
+  /* Kopf */
+  F.add(rcone(1.40, 1.14, 0, 1.84, 0.92, 0, 0.25, 0.15), 0.1);
+  F.add(ell(1.86, 0.92, 0, 0.13, 0.115, 0.135), 0.05);
+  F.add(ell(1.36, 1.24, 0, 0.10, 0.09, 0.2), 0.06);
+  F.add(rcone(1.55, 0.90, 0, 1.85, 0.84, 0, 0.09, 0.07), 0.05);
+  F.sub(ell(1.87, 0.885, 0, 0.14, 0.007, 0.10), 0.008);
+  for (s = -1; s <= 1; s += 2) {
+    F.add(ell(1.52, 1.0, s * 0.115, 0.16, 0.13, 0.07), 0.07);
+    F.add(rcone(1.44, 1.23, s * 0.10, 1.58, 1.2, s * 0.15, 0.03, 0.028), 0.03);
+    F.sub(sph(1.92, 0.97, s * 0.062, 0.026), 0.01);
+    F.sub(sph(1.58, 1.135, s * 0.138, 0.034), 0.008);
+    F.add(sph(1.585, 1.135, s * 0.125, 0.027), 0.004);
+    F.add(rcone(1.545, 1.172, s * 0.128, 1.625, 1.172, s * 0.134, 0.013, 0.012), 0.01);
+    /* Hörner */
+    chain(F, [[1.32, 1.30, s * 0.14, 0.068], [1.27, 1.38, s * 0.32, 0.058], [1.29, 1.52, s * 0.50, 0.046], [1.42, 1.68, s * 0.55, 0.034], [1.60, 1.76, s * 0.50, 0.014]], 0.02);
+    /* Ohren */
+    F.add(rcone(1.28, 1.225, s * 0.15, 1.235, 1.23, s * 0.25, 0.034, 0.026), 0.02);
+    F.add(ell(1.205, 1.232, s * 0.36, 0.076, 0.02, 0.18, { rx: s * 0.22 }), 0.035);
+    F.sub(ell(1.205, 1.25, s * 0.36, 0.045, 0.014, 0.125, { rx: s * 0.22 }), 0.012);
+    F.add(ell(1.215, 1.226, s * 0.52, 0.05, 0.014, 0.05, { rx: s * 0.22 }), 0.02);
+    /* Schulter und Keule */
+    F.add(ell(0.58, 0.98, s * 0.30, 0.30, 0.30, 0.12), 0.12);
+    F.add(ell(-0.72, 1.12, s * 0.34, 0.26, 0.30, 0.12), 0.12);
+    F.add(ell(-0.85, 0.95, s * 0.28, 0.28, 0.38, 0.17, { rz: -0.2 }), 0.15);
+  }
+  /* Beine: vorne fern, vorne nah (angehoben), hinten fern, hinten nah */
+  chain(F, [[0.62, 0.90, -0.22, 0.18], [0.60, 0.60, -0.21, 0.11], [0.63, 0.40, -0.19, 0.085], [0.65, 0.13, -0.19, 0.060], [0.70, 0.05, -0.19, 0.062]]);
+  hoof(F, 0.68, -0.03, -0.19);
+  chain(F, [[0.62, 0.90, 0.22, 0.18], [0.80, 0.66, 0.21, 0.11], [0.95, 0.52, 0.20, 0.085], [0.82, 0.34, 0.20, 0.062], [0.88, 0.24, 0.20, 0.062]]);
+  hoof(F, 0.86, 0.17, 0.20, -0.6);
+  chain(F, [[-0.85, 1.0, -0.28, 0.20], [-0.62, 0.66, -0.26, 0.13], [-0.86, 0.40, -0.22, 0.095], [-0.82, 0.12, -0.20, 0.065], [-0.78, 0.05, -0.20, 0.065]]);
+  hoof(F, -0.80, -0.03, -0.20);
+  chain(F, [[-0.85, 1.0, 0.28, 0.20], [-0.58, 0.70, 0.27, 0.13], [-0.74, 0.42, 0.23, 0.095], [-0.60, 0.16, 0.22, 0.065], [-0.55, 0.06, 0.22, 0.065]]);
+  hoof(F, -0.57, -0.03, 0.22);
+  /* Feinheiten: Stirnlocken, Nackenwulst, Gelenke, Muskelzüge */
+  for (var lk = 0; lk < 11; lk++) {
+    var la = (lk / 10 - 0.5) * 2.5;
+    F.add(sph(1.43 - 0.03 * Math.abs(la), 1.285 + 0.02 * Math.cos(la), 0.15 * Math.sin(la), 0.034 + 0.006 * (lk % 2)), 0.025);
+  }
+  F.add(disp(ell(0.98, 1.36, 0, 0.30, 0.12, 0.15, { rz: -0.15 }), function (x, y, z) { return 0.006 * Math.sin(z * 40 + x * 6); }), 0.1);
+  var kn = [[0.60, 0.60, -0.21, 0.075], [0.63, 0.40, -0.19, 0.06], [0.95, 0.52, 0.20, 0.07], [-0.62, 0.66, -0.26, 0.09], [-0.86, 0.40, -0.22, 0.07], [-0.74, 0.42, 0.23, 0.07], [-0.58, 0.70, 0.27, 0.09]];
+  kn.forEach(function (k) { F.add(sph(k[0], k[1], k[2], k[3]), 0.03); });
+  for (s = -1; s <= 1; s += 2) {
+    F.add(disp(ell(-0.45, 1.18, s * 0.34, 0.5, 0.2, 0.09), function (x, y, z) { return 0.005 * Math.sin(x * 22 + y * 6); }), 0.1);
+    F.add(ell(0.28, 1.0, s * 0.36, 0.34, 0.12, 0.08), 0.1);
+  }
+  /* Schwanz */
+  chain(F, [[-1.15, 1.22, 0, 0.055], [-1.28, 1.08, 0.04, 0.045], [-1.30, 0.80, 0.08, 0.035], [-1.27, 0.52, 0.10, 0.028]], 0.02);
+  F.add(disp(ell(-1.26, 0.40, 0.10, 0.05, 0.16, 0.05), function (x, y, z) { return 0.007 * Math.sin(y * 60 + x * 40); }), 0.03);
+  return F;
+}
+
+/* ---------------- Europa ---------------- */
+var PSI = 0.5, CP = Math.cos(PSI), SP = Math.sin(PSI), HY = 1.66;
+function W(lx, ly, lz) { return [lx * CP - lz * SP, HY + ly, lx * SP + lz * CP]; }
+
+function buildEuropa(h) {
+  var F = new Field([-0.95, 0.80, -0.64, 0.82, 2.96, 0.68], h), s, p, q;
+  function rc(a, b, r1, r2, k) { F.add(rcone(a[0], a[1], a[2], b[0], b[1], b[2], r1, r2), k === undefined ? 0.04 : k); }
+  /* Rumpf (lokal gedreht um die Hüfte) */
+  p = W(0, 0.02, 0); F.add(ell(p[0], p[1], p[2], 0.21, 0.15, 0.20, { ry: -PSI }), 0.08);
+  rc(W(0, 0.04, 0), W(0, 0.32, 0), 0.16, 0.135, 0.08);
+  p = W(0.01, 0.45, 0); F.add(ell(p[0], p[1], p[2], 0.17, 0.17, 0.15, { ry: -PSI }), 0.08);
+  for (s = -1; s <= 1; s += 2) { p = W(0.11, 0.40, s * 0.085); F.add(sph(p[0], p[1], p[2], 0.06), 0.05); }
+  rc(W(0, 0.56, -0.18), W(0, 0.56, 0.18), 0.055, 0.055, 0.05);
+  rc(W(0.01, 0.60, 0), W(0.03, 0.745, 0), 0.05, 0.043, 0.04);
+  var br = function (x, y, z) { return 0.005 * Math.sin(y * 85); };
+  F.add(disp(rcone.apply(null, W(-0.12, 0.72, 0.02).concat(W(-0.15, 0.48, 0.03), [0.026, 0.02])), br), 0.03);
+  /* Arme: nah (Hand im Schoß), fern (hebt den Schleier) */
+  var sN = W(0, 0.56, 0.19), sF = W(0, 0.56, -0.19);
+  F.add(sph(sN[0], sN[1], sN[2], 0.056), 0.05); F.add(sph(sF[0], sF[1], sF[2], 0.056), 0.05);
+  rc(sN, [0.02, 1.93, 0.30], 0.047, 0.037, 0.05);
+  rc([0.02, 1.93, 0.30], [0.08, 1.69, 0.28], 0.037, 0.028, 0.04);
+  F.add(ell(0.10, 1.665, 0.28, 0.062, 0.022, 0.042, { rz: 0.15, ry: -0.4 }), 0.02);
+  for (var fg = 0; fg < 4; fg++) rc([0.135, 1.665, 0.255 + fg * 0.017], [0.19, 1.645, 0.262 + fg * 0.021], 0.0095, 0.008, 0.008);
+  rc([0.115, 1.675, 0.225], [0.17, 1.66, 0.215], 0.011, 0.009, 0.008);
+  rc(sF, [-0.02, 2.40, -0.33], 0.047, 0.037, 0.05);
+  rc([-0.02, 2.40, -0.33], [-0.20, 2.60, -0.26], 0.037, 0.028, 0.04);
+  F.add(ell(-0.225, 2.665, -0.25, 0.034, 0.05, 0.034), 0.02);
+  /* Schleier als dünne, gewellte Schale */
+  /* Schleier: flatternde Stoffbahn, von der erhobenen Hand nach hinten gebläht (wie vom Wind gefüllt) */
+  var veil = custom(function (x, y, z) {
+    var t = clamp((2.68 - y) / 1.0, 0, 1), zc = -0.25 * (1 - t) + 0.02 * t, w = 0.07 + 0.30 * Math.pow(t, 0.8);
+    var u = (z - zc) / w, ua = clamp(u, -1.4, 1.4);
+    var x0 = -0.24 - 0.46 * Math.pow(t, 1.25) - 0.10 * (1 - ua * ua) * Math.sin(t * 3.1) +
+      0.022 * Math.sin(z * 19 + t * 7) * (0.3 + t) + 0.012 * Math.sin(y * 31 + z * 9);
+    var sheet = Math.abs(x - x0) * 0.85 - 0.0085;
+    var edge = Math.abs(z - zc) - w * (1 + 0.06 * Math.sin(y * 24));
+    return Math.max(sheet, edge, y - 2.68, 1.64 - y);
+  }, [-1.0, 1.62, -0.56, -0.1, 2.7, 0.42]);
+  F.add(veil, 0.006);
+  rc([-0.225, 2.69, -0.25], [-0.23, 2.60, -0.18], 0.018, 0.018, 0.02);
+  F.add(ell(-0.235, 2.66, -0.25, 0.04, 0.052, 0.034), 0.03);
+  for (var fk = 0; fk < 4; fk++) rc([-0.25, 2.69 - fk * 0.012, -0.27 + fk * 0.018], [-0.30, 2.74 - fk * 0.008, -0.27 + fk * 0.018], 0.0085, 0.0075, 0.006);
+  /* Gewand: Gürtel, Schärpe, Schoß, fallender Stoff, Rückenfalten */
+  p = W(0, 0.22, 0); F.add(torus(p[0], p[1], p[2], 0.143, 0.014), 0.012);
+  rc(W(0.0, 0.575, -0.17), W(0.09, 0.20, 0.16), 0.03, 0.03, 0.03);
+  F.add(ell(0.05, 1.58, 0.12, 0.30, 0.17, 0.32), 0.1);
+  var foldA = function (x, y, z) { return 0.014 * Math.sin(8 * Math.atan2(z - 0.47, x - 0.13) + 5 * y) * smoothstep(0.98, 1.2, y); };
+  F.add(disp(rcone(0.10, 1.55, 0.42, 0.14, 1.02, 0.50, 0.17, 0.135), foldA), 0.09);
+  var foldB = function (x, y, z) { return 0.012 * Math.sin(10 * z + 7 * x) * Math.sin(5 * y) + 0.006 * Math.sin(22 * z); };
+  F.add(disp(rcone(-0.10, 1.60, 0.0, -0.46, 1.32, 0.10, 0.17, 0.12), foldB), 0.08);
+  F.add(disp(rcone(-0.10, 1.60, 0.0, -0.40, 1.30, -0.12, 0.15, 0.10), foldB), 0.08);
+  /* Beine unter dem Stoff, Fuß mit Sandale */
+  rc([0.0, 1.64, 0.10], [0.12, 1.52, 0.48], 0.11, 0.085, 0.06);
+  rc([0.12, 1.50, 0.50], [0.16, 1.00, 0.52], 0.075, 0.05, 0.04);
+  F.add(ell(0.245, 0.935, 0.525, 0.095, 0.03, 0.045, { rz: -0.05 }), 0.02);
+  for (var tf = 0; tf < 3; tf++) F.add(sph(0.335, 0.925, 0.5 + tf * 0.022, 0.012), 0.008);
+  rc([0.17, 1.00, 0.52], [0.30, 0.93, 0.52], 0.012, 0.008, 0.01);
+  return F;
+}
+
+
+/* ---------------- Kopf (hoch aufgelöst, eigenes Netz) ---------------- */
+function buildHead(h) {
+  var F = new Field([-0.14, 2.34, -0.13, 0.21, 2.69, 0.18], h), s, p;
+  function E(lx, ly, lz, rx, ry, rz, k) { var q = W(lx, ly, lz); F.add(ell(q[0], q[1], q[2], rx, ry, rz, { ry: -PSI }), k === undefined ? 0.02 : k); }
+  function ES(lx, ly, lz, rx, ry, rz, k) { var q = W(lx, ly, lz); F.sub(ell(q[0], q[1], q[2], rx, ry, rz, { ry: -PSI }), k === undefined ? 0.01 : k); }
+  function S(lx, ly, lz, r, k) { var q = W(lx, ly, lz); F.add(sph(q[0], q[1], q[2], r), k === undefined ? 0.012 : k); }
+  function SS(lx, ly, lz, r, k) { var q = W(lx, ly, lz); F.sub(sph(q[0], q[1], q[2], r), k === undefined ? 0.008 : k); }
+  function C(a, b, r1, r2, k) { var A = W(a[0], a[1], a[2]), B = W(b[0], b[1], b[2]); F.add(rcone(A[0], A[1], A[2], B[0], B[1], B[2], r1, r2), k === undefined ? 0.01 : k); }
+  /* Hals-Ansatz, Schädel, Gesichtsmasse */
+  C([0.008, 0.68, 0], [0.032, 0.79, 0], 0.036, 0.034, 0.02);
+  E(0.04, 0.855, 0, 0.088, 0.100, 0.077, 0.04);
+  E(0.066, 0.805, 0, 0.052, 0.040, 0.040, 0.04);
+  E(0.095, 0.777, 0, 0.034, 0.028, 0.034, 0.03);
+  S(0.1065, 0.7615, 0, 0.0175, 0.02);
+  E(0.088, 0.895, 0, 0.040, 0.045, 0.063, 0.03);
+  for (s = -1; s <= 1; s += 2) {
+    S(0.094, 0.830, s * 0.043, 0.023, 0.03);
+    S(0.082, 0.781, s * 0.034, 0.018, 0.03);
+    C([0.004, 0.792, s * 0.052], [0.096, 0.764, s * 0.016], 0.0165, 0.0125, 0.02);
+    /* Augenhöhle, Augapfel, Lider */
+    SS(0.127, 0.858, s * 0.036, 0.0175, 0.01);
+    S(0.1175, 0.858, s * 0.036, 0.0138, 0.002);
+    E(0.1205, 0.8665, s * 0.036, 0.0125, 0.0075, 0.0195, 0.004);
+    E(0.1205, 0.8505, s * 0.036, 0.0105, 0.0052, 0.0178, 0.004);
+    C([0.119, 0.872, s * 0.014], [0.111, 0.880, s * 0.052], 0.0085, 0.0065, 0.01);
+    /* Nasenflügel, Nasenlöcher */
+    E(0.1318, 0.8020, s * 0.0092, 0.0064, 0.0056, 0.0058, 0.008);
+    ES(0.1385, 0.7945, s * 0.0068, 0.0042, 0.0034, 0.0036, 0.002);
+    /* Ohren */
+    E(-0.004, 0.824, s * 0.076, 0.0140, 0.0255, 0.0040, 0.006);
+    for (var th = 0.5; th < 5.9; th += 0.28) S(-0.004 + 0.0140 * Math.cos(th), 0.826 + 0.0255 * Math.sin(th), s * (0.0795 + 0.0012 * Math.cos(th)), 0.0031, 0.004);
+    { var qb = W(0.0, 0.822, s * 0.0835); F.sub(ell(qb[0], qb[1], qb[2], 0.0083, 0.0157, 0.0050, { ry: -PSI }), 0.006); }
+    S(0.0063, 0.8195, s * 0.0805, 0.0043, 0.004);
+    S(-0.0035, 0.8005, s * 0.0785, 0.0062, 0.005);
+    /* Mundwinkel */
+    S(0.1165, 0.7775, s * 0.0205, 0.0056, 0.004);
+  }
+  /* Nase: Rücken, Spitze */
+  C([0.117, 0.866, 0], [0.1355, 0.8185, 0], 0.0062, 0.0082, 0.012);
+  S(0.1412, 0.8100, 0, 0.0086, 0.008);
+  E(0.1375, 0.8040, 0, 0.0070, 0.0046, 0.0068, 0.008);
+  /* Lippen, Philtrum, Mundspalte */
+  E(0.1255, 0.7795, 0, 0.0062, 0.0040, 0.0185, 0.006);
+  E(0.1225, 0.7712, 0, 0.0060, 0.0044, 0.0165, 0.006);
+  ES(0.1335, 0.7752, 0, 0.0115, 0.0017, 0.0172, 0.0015);
+  for (s = -1; s <= 1; s += 2) S(0.1255, 0.7826, s * 0.0062, 0.0034, 0.005);
+  S(0.1245, 0.7712, 0, 0.0050, 0.005);
+  ES(0.138, 0.7845, 0, 0.004, 0.003, 0.0035, 0.002);
+  /* Haarkappe mit Strähnenstruktur, Scheitel, Knoten, Stirnband */
+  var hq = W(0.025, 0.885, 0), hair = ell(hq[0], hq[1], hq[2], 0.105, 0.112, 0.095, { ry: -PSI });
+  var strand = function (x, y, z) {
+    var lx = x * CP + z * SP, lz = -x * SP + z * CP, ly = y - HY;
+    return 0.0024 * smoothstep(0.05, 0.12, Math.hypot(lz, lx - 0.02)) * Math.sin(Math.atan2(lz, lx - 0.02) * 70 + 4 * Math.sin(ly * 30)) * smoothstep(0.80, 0.87, ly) - 0.0014 * Math.exp(-lz * lz * 9000) * smoothstep(0.9, 0.95, ly);
+  };
+  var hairD = disp(hair, strand);
+  var fc = W(0.105, 0.82, 0), front = ell(fc[0], fc[1], fc[2], 0.07, 0.11, 0.075, { ry: -PSI });
+  F.add(custom(function (x, y, z) {
+    var lz = -x * SP + z * CP, ly = y - HY;
+    var cut = -front.fn(x, y, z) * 0.9 + 0.006 * Math.cos(lz * 38) - 0.012 * Math.exp(-lz * lz * 1500) * smoothstep(0.7, 0.9, ly);
+    var h = hairD.fn(x, y, z), k = 0.014, m = Math.max(0, k - Math.abs(h - cut)) / k;
+    var elx = x * CP + z * SP, ely = y - HY - 0.822;
+    var ed = Math.sqrt(Math.pow((elx + 0.002) / 0.040, 2) + Math.pow(ely / 0.058, 2) + Math.pow((Math.abs(lz) - 0.083) / 0.030, 2));
+    return Math.max(Math.max(h, cut) + m * m * k * 0.25, (1 - ed) * 0.02);
+  }, hairD.bb), 0.02);
+  S(-0.075, 0.94, 0, 0.062, 0.03);
+  p = W(0.03, 0.935, 0); F.add(torus(p[0], p[1], p[2], 0.092, 0.011, { rz: 0.0 }), 0.01);
+  var br = function (x, y, z) { return 0.005 * Math.sin(y * 85); };
+  F.add(disp(rcone.apply(null, W(-0.08, 0.90, 0).concat(W(-0.12, 0.72, 0.02), [0.032, 0.026])), br), 0.03);
+  /* Haut: Kehle und Nacken sauber an die Haarkappe anschließen */
+  return F;
+}
+
+function meshStats(m) { return { verts: m.pos.length / 3, tris: m.idx.length / 3 }; }
+
+function toBinarySTL(meshes, scale) {
+  var tris = 0, i; meshes.forEach(function (m) { tris += m.idx.length / 3; });
+  var buf = new ArrayBuffer(84 + 50 * tris), dv = new DataView(buf), off = 84;
+  dv.setUint32(80, tris, true);
+  meshes.forEach(function (m) {
+    var P = m.pos, I = m.idx;
+    for (i = 0; i < I.length; i += 3) {
+      var a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3;
+      var ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      dv.setFloat32(off, nx / l, true); dv.setFloat32(off + 4, ny / l, true); dv.setFloat32(off + 8, nz / l, true); off += 12;
+      [a, b, c].forEach(function (q) { dv.setFloat32(off, P[q] * scale, true); dv.setFloat32(off + 4, -P[q + 2] * scale, true); dv.setFloat32(off + 8, P[q + 1] * scale, true); off += 12; });
+      dv.setUint16(off, 0, true); off += 2;
+    }
+  });
+  return buf;
+}
+
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('gl'), viewer = $('viewer'), statusEl = $('status'), stextEl = $('stext'), progEl = $('prog'), stepN = 0;
+  function setStatus(s) { stextEl.textContent = s; stepN++; progEl.style.width = Math.min(100, stepN * 11) + '%'; }
+  var gl = null;
+  try { gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: false }); } catch (e) {}
+  if (!gl) { stextEl.textContent = 'Dein Browser unterstützt WebGL 2 nicht. Die Zahlen und Quellen unten gelten trotzdem.'; return; }
+
+  var MODES = {
+    unber: { wv: '22,81', gv: 'Lücke 4,24 € · 16 %', sn: '', lvl: 22.81 / 27.05, m: '27,05 € pro Stunde', w: '22,81 € pro Stunde', g: '4,24 € · 16 %', tag: '−16 %',
+      sentence: 'Auf 100 € Stundenlohn der Männer kommen bei Frauen 84 €.',
+      what: 'Unbereinigt: Durchschnittlicher Bruttostundenverdienst aller Frauen gegen den aller Männer, ohne Anpassungen (Destatis, 2025).' },
+    ber: { wv: '25,34', gv: 'Lücke 1,71 € · 6 %', sn: '', lvl: (27.05 - 1.71) / 27.05, m: '100 %', w: '94 %', g: '1,71 € pro Stunde · 6 %', tag: '−6 %',
+      sentence: 'Bei vergleichbarer Tätigkeit, Qualifikation und Erwerbsbiografie verdienen Frauen im Schnitt 6 % weniger.',
+      what: 'Bereinigt: der Teil der Lücke, den Destatis mit den verfügbaren Merkmalen nicht erklären kann. Destatis nennt ihn eine Obergrenze für mögliche Diskriminierung.' },
+    am: { wv: '17,04', gv: 'Lücke 10,01 € · 37 %', sn: 'Rechnerisch: 63 % von 27,05 €, bezogen auf das Erwerbseinkommen insgesamt.', lvl: 0.63, m: '100 %', w: '63 %', g: '37 %', tag: '−37 %',
+      sentence: 'Frauen erreichen beim Erwerbseinkommen insgesamt rund 63 % des Männer-Niveaus.',
+      what: 'Gender Gap Arbeitsmarkt: kombiniert Stundenverdienst (16 %), bezahlte Arbeitszeit (18 %) und Erwerbsbeteiligung (8 %) im Jahr 2025.' }
+  };
+  var VIEWS = { seite: { az: 0.0, el: 0.07, dist: 6.2 }, schraeg: { az: 0.8, el: 0.22, dist: 6.2 }, vorn: { az: 1.4, el: 0.12, dist: 6.4 }, gesicht: { az: 1.05, el: 0.04, dist: 0.62, t: [0.14, 2.52, 0.07] } };
+  var T0 = [0.2, 1.4, 0], prevCut = null;
+  var cam = { az: 0, el: 0.07, dist: 5.0, tx: 0.2, ty: 1.4, tz: 0 }, camGoal = null;
+  var mode = 'unber', cutVal = 82, levelE = 0, levelGoal = 0, yMinE = 0, yMaxE = 1, dirty = true, ready = false, FEk = null, FHk = null;
+
+  /* ---------- Shader ---------- */
+  var VS = '#version 300 es\nin vec3 aPos; in vec3 aNrm; in float aAo; in float aSh; uniform mat4 uVP; out vec3 vPos; out vec3 vNrm; out float vAo; out float vSh;\n' +
+    'void main(){ vPos=aPos; vNrm=aNrm; vAo=aAo; vSh=aSh; gl_Position=uVP*vec4(aPos,1.0); }';
+  var NOISE = 'vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }\nfloat hash(vec3 p){ p=fract(p*0.3183099+vec3(0.1,0.2,0.3)); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }\n' +
+    'float vnoise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);\n' +
+    ' return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x), mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),\n' +
+    '            mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x), mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }\n' +
+    'float fbm(vec3 p){ float a=0.5,s=0.0; for(int i=0;i<4;i++){ s+=a*vnoise(p); p*=2.03; a*=0.5; } return s; }\n';
+  var GLM = '\nfloat gFur=0.0, gHair=0.0;\nfloat capd(vec3 p, vec3 a, vec3 b){ vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0); return length(pa-ba*h); }\nfloat starsd(vec2 p, float r){ const vec2 k1=vec2(0.809016994375,-0.587785252292); vec2 k2=vec2(-k1.x,k1.y); p.x=abs(p.x); p-=2.0*max(dot(k1,p),0.0)*k1; p-=2.0*max(dot(k2,p),0.0)*k2; p.x=abs(p.x); p.y-=r; vec2 ba=0.42*r*vec2(-k1.y,k1.x)-vec2(0.0,r); float h=clamp(dot(p,ba)/dot(ba,ba),0.0,1.0); return length(p-ba*h)*sign(p.y*ba.x-p.x*ba.y); }\nvec3 material(vec3 P, float K, float v, vec3 tint){\n if(K<0.5) return tint;\n vec3 c; float fm=1.0;\n if(K>2.5){ c=vec3(0.9); }\n else if(K>1.5){\n  vec3 skin=vec3(0.90,0.68,0.55), blue=vec3(0.0,0.20,0.60), gold=vec3(1.0,0.80,0.0), hair=vec3(0.20,0.11,0.06);\n  vec3 hc=vec3(0.044,2.50,0.024), fd=vec3(0.878,0.0,0.479);\n  c=blue*(0.92+0.16*v);\n  bool veil=(P.x<-0.22 && P.y>1.62);\n  if(veil){ c=vec3(0.04,0.27,0.70)*(0.92+0.16*v);\n   vec2 uv=vec2(P.z,P.y)/0.11; vec2 cl=floor(uv); uv.x+=0.5*mod(cl.y,2.0); vec2 f=fract(uv)-0.5; \n   if(starsd(f*0.11,0.036)<0.0) c=gold;\n   if(P.y<1.675) c=gold; }\n  if(P.y>2.25 && P.y<2.50 && length(P.xz-vec2(0.03,0.02))<0.075) c=skin;\n  float dh=length((P-hc)*vec3(1.0,0.9,1.0));\n  if(dh<0.0){ c=skin; float f=dot(P-hc,fd); if(f<0.05 || P.y>hc.y+0.078) c=hair*(0.8+0.5*v); if(abs(P.y-2.595)<0.02 && f<0.12) c=gold; }\n  if(length(P-vec3(-0.066,2.60,-0.036))<0.078) c=hair;\n  if(capd(P,vec3(-0.07,2.56,-0.04),vec3(-0.105,2.38,-0.057))<0.036 || capd(P,vec3(-0.105,2.38,-0.057),vec3(-0.132,2.14,-0.072))<0.032) { c=hair*(0.85+0.4*v); gHair=1.0; }\n  float arm=min(min(capd(P,vec3(-0.091,2.22,0.167),vec3(0.02,1.93,0.30)),capd(P,vec3(0.02,1.93,0.30),vec3(0.08,1.69,0.28))),\n   min(min(capd(P,vec3(0.091,2.22,-0.167),vec3(-0.02,2.40,-0.33)),capd(P,vec3(-0.02,2.40,-0.33),vec3(-0.20,2.60,-0.26))),length(P-vec3(-0.225,2.665,-0.25))*0.9));\n  float hand=length(P-vec3(0.11,1.665,0.26));\n  if(arm<0.052 || hand<0.1) c=skin*(0.96+0.08*v);\n  if(abs(P.y-1.88)<0.024 && length(P.xz)<0.225) c=gold;\n  if(capd(P,vec3(0.082,2.235,-0.149),vec3(0.0024,1.86,0.1836))<0.042 && P.y<2.25) c=gold;\n  if(P.y<1.04 && P.x>0.08 && P.z>0.35){ c=skin; if(abs(P.y-1.03)<0.012) c=gold; }\n } else {\n  vec3 ivory=vec3(0.93,0.89,0.80);\n  c=ivory*(0.9+0.2*fbm(P*7.0+2.0));\n  if(P.y<0.95) c*=vec3(0.95,0.93,0.92);\n  if(P.x>1.76 && P.y<1.05) c=mix(c,vec3(0.88,0.60,0.58),smoothstep(1.76,1.82,P.x));\n  if(P.y>1.26 && P.y<1.34 && P.x>1.3 && P.x<1.48 && abs(P.z)<0.17) c=vec3(0.82,0.74,0.60)*(0.9+0.2*v);\n  float az=abs(P.z);\n  vec3 hq=vec3(P.x,P.y,az); if(min(min(capd(hq,vec3(1.32,1.30,0.14),vec3(1.27,1.38,0.32))-0.071,capd(hq,vec3(1.27,1.38,0.32),vec3(1.29,1.52,0.50))-0.060),min(capd(hq,vec3(1.29,1.52,0.50),vec3(1.42,1.68,0.55))-0.047,capd(hq,vec3(1.42,1.68,0.55),vec3(1.60,1.76,0.50))-0.03))<0.0 && P.y>1.27){ fm=0.0; c=mix(vec3(0.88,0.82,0.64),vec3(0.09,0.07,0.06),smoothstep(1.50,1.72,P.y)); }\n  if(length(P.xy-vec2(1.585,1.135))<0.03 && az>0.1) c=vec3(0.03,0.02,0.02);\n  if(length(vec2((P.x-1.205)/0.040,(az-0.35)/0.105))<1.0 && P.y>1.236) c=vec3(0.86,0.58,0.56);\n  c=mix(vec3(0.13,0.10,0.09),c,smoothstep(0.095,0.125,P.y)); c=mix(vec3(0.13,0.10,0.09),c,smoothstep(0.075,0.105,length(P-vec3(0.86,0.15,0.20))+0.0*P.y) + step(0.27,P.y)*0.0);\n  if(P.x<-1.2 && P.y<0.6) c=vec3(0.72,0.64,0.52)*(0.9+0.2*v);\n }\n\n if(K>2.5){\n  float CPh=0.8776, SPh=0.4794;\n  float lx=P.x*CPh+P.z*SPh, lz=-P.x*SPh+P.z*CPh, ly=P.y-1.66; float az=abs(lz), sz=lz<0.0?-1.0:1.0;\n  vec3 skin=vec3(0.90,0.69,0.57), hairc=vec3(0.17,0.095,0.05), gold=vec3(1.0,0.80,0.0);\n  float pore=fbm(P*210.0), fine=fbm(P*60.0);\n  c=skin*(0.94+0.10*fine)*(0.97+0.06*pore);\n  c=mix(c,vec3(0.93,0.52,0.47),0.24*exp(-(pow(lx-0.09,2.0)*900.0+pow(ly-0.815,2.0)*1100.0+pow(az-0.052,2.0)*1500.0)));\n  c=mix(c,vec3(0.92,0.58,0.50),0.22*exp(-(pow(lx-0.152,2.0)+pow(ly-0.802,2.0))*2500.0));\n  c=mix(c,vec3(0.80,0.58,0.50),0.09*exp(-(pow(ly-0.845,2.0)*2200.0+pow(lx-0.112,2.0)*1500.0+pow(az-0.036,2.0)*400.0))*step(0.1,lx));\n  float eH=length((vec3(lx,ly,lz)-vec3(0.025,0.885,0.0))/vec3(0.105,0.112,0.095));\n  float eF=length((vec3(lx,ly,lz)-vec3(0.105,0.82,0.0))/vec3(0.07,0.11,0.075));\n  float edv=length(vec3((lx+0.002)/0.040,(ly-0.822)/0.058,(az-0.083)/0.030)); bool ear=(edv<1.12);\n  { float hm=smoothstep(0.95,0.99,eH)*(1.0-smoothstep(1.05,1.09,eH))*smoothstep(0.96,1.05,eF)*step(0.78,ly)*(ear?0.0:1.0); float st=0.5+0.5*sin(atan(lz,lx-0.02)*70.0+4.0*sin(ly*30.0))*smoothstep(0.03,0.085,length(vec2(lz,lx-0.02))); vec3 hcol=hairc*(0.5+0.6*st)*(0.8+0.5*fine)+vec3(0.10,0.05,0.02)*smoothstep(0.7,1.0,st)*0.5; c=mix(c,hcol,hm); gHair=hm; }\n  if(length(P-vec3(-0.066,2.60,-0.036))<0.074){ c=hairc*(0.7+0.5*fine); gHair=1.0; }\n  if(abs(ly-0.935)<0.014 && abs(length(vec2(lx-0.03,lz))-0.092)<0.014) c=gold;\n  if(capd(P,vec3(-0.07,2.56,-0.04),vec3(-0.105,2.38,-0.057))<0.034){ c=hairc*(0.7+0.6*fine); gHair=1.0; }\n  if(ly<0.74) c=skin*(0.94+0.10*fine);\n  vec2 q=vec2(lz-sz*0.036, ly-0.858);\n  float fw=step(0.098,lx);\n  float almond=pow(q.x/0.0128,2.0)+pow(q.y/(q.y>0.0?0.0074:0.0058),2.0);\n  if(fw>0.5 && almond<1.0){\n   float r=length(q); vec3 sc=vec3(0.94,0.92,0.89)*(0.80+0.2*smoothstep(0.0128,0.006,abs(q.x)));\n   sc=mix(sc,vec3(0.86,0.55,0.52),smoothstep(0.009,0.0125,abs(q.x))*0.45);\n   float iris=smoothstep(0.0066,0.0058,r), pup=smoothstep(0.0030,0.0025,r);\n   vec3 ic=mix(vec3(0.20,0.11,0.05),vec3(0.50,0.33,0.15),smoothstep(0.0025,0.0058,r)); ic*=0.8+0.4*fbm(P*400.0);\n   ic=mix(ic,vec3(0.10,0.06,0.03),smoothstep(0.0052,0.0066,r));\n   c=mix(sc,ic,iris); c=mix(c,vec3(0.01),pup*iris);\n   vec2 hl=q-vec2(-0.0021*sz*0.0+0.0017,0.0026); c=mix(c,vec3(1.0),smoothstep(0.0013,0.0008,length(hl))*0.95);\n   c*=1.0-0.45*smoothstep(0.0,0.0068,q.y)*0.7;\n  }\n  float lash=smoothstep(0.80,1.0,almond)*step(almond,1.35)*step(-0.0008,q.y); if(fw>0.5) c=mix(c,vec3(0.07,0.04,0.03),lash*0.9);\n  float low=smoothstep(0.85,1.0,almond)*step(almond,1.2)*step(q.y,0.0); if(fw>0.5) c=mix(c,vec3(0.45,0.28,0.24),low*0.28);\n  if(fw>0.5){ float crease=smoothstep(0.0012,0.0,abs(q.y-0.0125-0.003*cos(q.x*100.0))) * step(abs(q.x),0.016); c=mix(c,c*vec3(0.74,0.58,0.52),crease*0.7); }\n  float ybr=0.872+0.0055*sin(clamp((az-0.006)/0.052,0.0,1.0)*3.1416)+0.002*(az*10.0);\n  float thick=0.0033*(1.0-0.75*smoothstep(0.025,0.058,az));\n  float brow=step(0.1,lx)*step(0.006,az)*step(az,0.060)*smoothstep(thick,thick*0.5,abs(ly-ybr));\n  c=mix(c,hairc*(0.55+0.7*fbm(vec3(lz*400.0,ly*900.0,1.0))),brow*0.9);\n  float lipw=pow(lz/0.0200,2.0), lipUp=pow((ly-0.7806)/0.0058,2.0), lipLo=pow((ly-0.7700)/0.0066,2.0);\n  float lipmask=step(0.108,lx)*(step(0.7752,ly)*smoothstep(1.25,0.7,lipw+lipUp)+step(ly,0.7752)*smoothstep(1.25,0.7,lipw*1.1+lipLo));\n  vec3 lipc=mix(vec3(0.74,0.40,0.39),vec3(0.82,0.47,0.44),smoothstep(0.7752,0.762,ly))*(0.9+0.2*fbm(P*300.0));\n  lipc*=(ly>0.7752?0.90:1.06); c=mix(c,lipc,lipmask*0.85);\n  c=mix(c,vec3(0.24,0.08,0.09),step(0.112,lx)*smoothstep(0.0022,0.0004,abs(ly-0.7752))*smoothstep(0.0185,0.0120,az)*0.85);\n }\n if(K<1.5) gFur=fm*(1.0-step(1.76,P.x)*step(P.y,1.06))*smoothstep(0.10,0.14,P.y);\n return pow(c,vec3(2.2));\n}\n';
+  var FS_STONE = '#version 300 es\nprecision highp float;\nin vec3 vPos; in vec3 vNrm; in float vAo; in float vSh;\n' +
+    'uniform vec3 uCam; uniform float uCut; uniform float uCutOn; uniform vec3 uTint; uniform float uKind; out vec4 outC;\n' + NOISE + GLM +
+    'void main(){\n if(uCutOn>0.5 && vPos.z>uCut) discard;\n vec3 N=normalize(vNrm);\n vec3 q=vPos*55.0; float n0=fbm(q);\n' +
+    ' vec3 g=vec3(fbm(q+vec3(1.0,0.0,0.0))-n0, fbm(q+vec3(0.0,1.0,0.0))-n0, fbm(q+vec3(0.0,0.0,1.0))-n0);\n' +
+    ' N=normalize(N-0.22*(g-dot(g,N)*N));\n vec3 V=normalize(uCam-vPos);\n float v=fbm(vPos*5.0+3.0);\n' +
+    ' float vein=1.0-smoothstep(0.0,0.045,abs(fbm(vPos*3.0+7.0)-0.5));\n vec3 alb=uTint*(0.9+0.2*v); alb=mix(alb,alb*vec3(0.78,0.79,0.84),vein*0.55*step(uKind,0.5)); alb=uKind>0.5?material(vPos,uKind,v,uTint):alb;\n' +
+    ' float fr=gFur, hr=gHair;\n' +
+    ' if(fr>0.01){ vec3 fq=vPos*vec3(22.0,190.0,190.0); float fn0=vnoise(fq); vec3 fg=vec3(vnoise(fq+vec3(0.7,0.0,0.0))-fn0, vnoise(fq+vec3(0.0,0.7,0.0))-fn0, vnoise(fq+vec3(0.0,0.0,0.7))-fn0); N=normalize(N+0.55*fr*(fg-dot(fg,N)*N)); alb*=1.0+fr*0.30*(fn0-0.5); alb*=1.0-fr*0.12*fbm(vPos*vec3(9.0,40.0,40.0)); }\n' +
+    ' vec3 L1=normalize(vec3(0.5,0.85,0.6)), L2=normalize(vec3(-0.7,0.3,-0.4));\n float d1=max((dot(N,L1)+0.3)/1.3,0.0)*vSh, d2=max(dot(N,L2),0.0);\n' +
+    ' vec3 amb=mix(vec3(0.34,0.32,0.30),vec3(0.62,0.68,0.80),0.5+0.5*N.y)*(0.30+0.70*vAo);\n' +
+    ' vec3 col=alb*(amb+vec3(1.0,0.72,0.55)*0.16*smoothstep(0.0,0.5,0.45-abs(dot(N,L1)))*vSh+vec3(1.0,0.95,0.86)*d1*(0.5+0.5*vAo)+vec3(0.35,0.42,0.55)*d2*0.35*vAo);\n' +
+    ' vec3 H=normalize(L1+V); col+=0.10*pow(max(dot(N,H),0.0),36.0)*vAo*(1.0-0.7*fr);\n col+=fr*alb*vec3(0.95,0.90,0.85)*0.55*pow(1.0-clamp(dot(N,V),0.0,1.0),2.2)*(0.4+0.6*vAo)*(0.3+0.7*vSh);\n if(hr>0.01){ vec3 Th=vec3(vPos.x-0.044,-0.6,vPos.z-0.024); Th=normalize(Th-N*dot(Th,N)); float th=dot(Th,H); float st2=sqrt(max(1.0-th*th,0.0)); col+=hr*vec3(1.0,0.85,0.65)*(0.30*pow(st2,70.0)+0.08*pow(st2,14.0))*vSh*vAo; }\n if(uCutOn>0.5){ float ce=uCut-vPos.z; col*=mix(0.45,1.0,smoothstep(0.0,0.016,ce)); }\n outC=vec4(pow(aces(col*0.92),vec3(1.0/2.2)),1.0);\n}';
+  var FS_IN = '#version 300 es\nprecision highp float;\nin vec3 vPos; in vec3 vNrm; in float vAo;\n' +
+    'uniform vec3 uCam; uniform float uCut; uniform float uLevel; uniform float uCoin; out vec4 outC;\n' + NOISE + 'float topOf(vec2 ce){ float yo=hash(vec3(ce,7.0))*0.0175; float tp=uLevel+(hash(vec3(ce,3.0))-0.5)*0.034; return floor((tp+yo)/0.0175)*0.0175-yo; }\n' +
+    'void main(){\n if(vPos.z>uCut) discard;\n vec3 N=-normalize(vNrm); vec3 V=normalize(uCam-vPos);\n' +
+    ' vec3 rd=vPos-uCam; float tt=(uCut-uCam.z)/(abs(rd.z)<1e-5?-1e-5:rd.z); vec3 Pp=uCam+rd*tt;\n' +
+    ' float shade=0.86+0.14*vAo;\n vec3 col;\n' +
+    ' float wl=length(vPos-Pp); if(wl<0.036){ col=vec3(0.93,0.90,0.85)*(0.82+0.18*smoothstep(0.036,0.0,wl)); shade=0.92+0.08*vAo; col*=mix(0.62,1.0,smoothstep(0.036,0.026,wl)); }\n' +
+    ' else {\n' +
+    '  const float cw=0.093, R=0.042, th=0.0175; vec3 ro=Pp; vec3 dn=normalize(vPos-Pp); float tmax=length(vPos-Pp);\n' +
+    '  bool hit=false; float tt2=0.0; vec3 hp=ro; vec2 hc=vec2(0.0); float topY=0.0;\n' +
+    '  for(int s=0;s<118;s++){ float t=float(s)*0.011; if(t>tmax) break; vec3 p=ro+dn*t;\n' +
+    '   vec2 ce=floor(p.xz/cw); float hh0=hash(vec3(ce,3.0)); vec2 cc=(ce+0.5)*cw+(vec2(hash(vec3(ce,5.0)),hash(vec3(ce,6.0)))-0.5)*0.024;\n' +
+    '   float top=topOf(ce); vec2 dd=p.xz-cc;\n' +
+    '   if(dot(dd,dd)<R*R && p.y<top){ hit=true; tt2=t; hp=p; hc=ce; topY=top; break; } }\n' +
+    '  if(hit){\n' +
+    '   float lo=max(tt2-0.011,0.0), hi=tt2;\n' +
+    '   for(int k=0;k<5;k++){ float m=0.5*(lo+hi); vec3 p=ro+dn*m; vec2 ce=floor(p.xz/cw); vec2 cc=(ce+0.5)*cw+(vec2(hash(vec3(ce,5.0)),hash(vec3(ce,6.0)))-0.5)*0.024; vec2 dd=p.xz-cc; float top=topOf(ce); if(dot(dd,dd)<R*R && p.y<top) hi=m; else lo=m; }\n' +
+    '   hp=ro+dn*hi; vec2 cc=(hc+0.5)*cw+(vec2(hash(vec3(hc,5.0)),hash(vec3(hc,6.0)))-0.5)*0.024; vec2 dd=hp.xz-cc;\n' +
+    '   float yo=hash(vec3(hc,7.0))*th; float yy=(hp.y+yo)/th; float rj=floor(yy); float v=fract(yy);\n' +
+    '   vec3 n3; bool topface=abs(hp.y-topY)<0.006 && hi>0.0;\n' +
+    '   if(hi<=0.0001){ float u=dd.x/R; n3=normalize(vec3(u*0.92,(v-0.5)*1.1,sqrt(max(1.0-u*u,0.04)))); }\n' +
+    '   else if(topface){ n3=normalize(vec3(dd/R*0.35,1.0).xzy); }\n' +
+    '   else { vec2 rn=dd/R; float ang=atan(dd.y,dd.x); float reed=0.5+0.5*sin(ang*70.0); n3=normalize(vec3(rn.x*0.95+0.04*(reed-0.5),(v-0.5)*1.1,rn.y*0.95)); }\n' +
+    '   vec3 Lc=normalize(vec3(-0.35,0.7,0.65)); float dif=max(dot(n3,Lc),0.0);\n' +
+    '   vec3 Hc=normalize(Lc-dn); float sp=pow(max(dot(n3,Hc),0.0),26.0);\n' +
+    '   float hh=hash(vec3(hc,rj+9.0)); vec3 mc=hh<0.55?mix(vec3(0.80,0.52,0.12),vec3(1.0,0.80,0.30),hash(vec3(hc,rj+1.0))):(hh<0.72?vec3(0.74,0.42,0.26):vec3(0.80,0.82,0.85));\n' +
+    '   float seam=topface?1.0:smoothstep(0.0,0.09,min(v,1.0-v)); float reed2=0.5+0.5*sin(atan(dd.y,dd.x)*70.0);\n' +
+    '   vec3 coin=mc*(0.30+0.85*dif+0.2*(0.5+0.5*n3.y))*(0.55+0.45*seam)*(topface?1.0:(0.88+0.2*reed2))+vec3(1.0,0.93,0.7)*sp*0.7*seam;\n' +
+    '   float ed=length(dd)/R; coin*=1.0-0.5*smoothstep(0.82,1.0,ed)*step(0.0001,hi);\n' +
+    '   col=coin*mix(1.0,0.38,smoothstep(0.02,0.75,hi))*mix(0.55,1.0,smoothstep(0.036,0.075,wl)); shade=0.8+0.2*shade;\n' +
+    '  } else {\n' +
+    '   if(vPos.y>uLevel){ vec3 Nw=-normalize(vNrm); vec3 Lw=normalize(vec3(0.5,0.85,0.6)); float lw=0.30+0.45*max(dot(Nw,Lw),0.0); col=vec3(0.88,0.84,0.78)*lw*(0.62+0.38*vAo); shade=1.0; }\n' +
+    '   else { vec3 Nb=-normalize(vNrm); float lb=0.45+0.4*max(dot(Nb,normalize(vec3(-0.35,0.7,0.65))),0.0); col=vec3(0.50,0.36,0.15)*lb*(0.35+0.65*vAo); shade=1.0; }\n' +
+    '  }\n }\n' +
+    ' col*=shade;\n outC=vec4(pow(aces(col*0.92),vec3(1.0/2.2)),1.0);\n}';
+
+  function compile(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function program(vs, fs) {
+    var p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aNrm'); gl.bindAttribLocation(p, 2, 'aAo'); gl.bindAttribLocation(p, 3, 'aSh');
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    var u = {}; ['uVP', 'uCam', 'uCut', 'uCutOn', 'uTint', 'uKind', 'uLevel', 'uCoin'].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
+    return { p: p, u: u };
+  }
+  var progStone, progIn;
+  try { progStone = program(VS, FS_STONE); progIn = program(VS, FS_IN); }
+  catch (e) { stextEl.textContent = 'Shader-Fehler: ' + e.message; return; }
+
+  function upload(m) {
+    var vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    function buf(data, loc, size) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); }
+    buf(m.pos, 0, 3); buf(m.nrm, 1, 3); buf(m.ao, 2, 1); buf(m.sh || new Float32Array(m.ao.length).fill(1), 3, 1);
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    return { vao: vao, n: m.idx.length };
+  }
+
+  /* ---------- Matrizen ---------- */
+  function persp(fovy, asp, n, f) { var t = 1 / Math.tan(fovy / 2), nf = 1 / (n - f); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0]); }
+  function lookAt(e, c, u) {
+    var zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2], zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
+    var xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx, xl = Math.hypot(xx, xy, xz); xx /= xl; xy /= xl; xz /= xl;
+    var yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * e[0] + xy * e[1] + xz * e[2]), -(yx * e[0] + yy * e[1] + yz * e[2]), -(zx * e[0] + zy * e[1] + zz * e[2]), 1]);
+  }
+  function mul(a, b) { var o = new Float32Array(16); for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) { var s = 0; for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; }
+
+  var meshes = null, VP = null, eye = [0, 0, 0];
+  function cutZ() { return 0.72 - (cutVal / 100) * 0.76; }
+  function view() {
+    var asp = canvas.clientWidth / Math.max(1, canvas.clientHeight), d = cam.dist * Math.max(1, 1.3 / asp);
+    eye = [cam.tx + d * Math.sin(cam.az) * Math.cos(cam.el), cam.ty + d * Math.sin(cam.el), cam.tz + d * Math.cos(cam.az) * Math.cos(cam.el)];
+    VP = mul(persp(0.56, asp, 0.03, 40), lookAt(eye, [cam.tx, cam.ty, cam.tz], [0, 1, 0]));
+  }
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, (window.innerWidth < 700 ? 1.5 : 2)), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  function drawMesh(m, prog, tint, cutOn, level) {
+    gl.useProgram(prog.p); gl.uniformMatrix4fv(prog.u.uVP, false, VP); gl.uniform3fv(prog.u.uCam, eye);
+    gl.uniform1f(prog.u.uCut, cutZ());
+    if (prog.u.uCutOn) gl.uniform1f(prog.u.uCutOn, cutOn ? 1 : 0);
+    if (prog.u.uTint) { gl.uniform3fv(prog.u.uTint, tint.slice(0, 3)); gl.uniform1f(prog.u.uKind, tint[3] || 0); }
+    if (prog.u.uLevel) gl.uniform1f(prog.u.uLevel, level);
+    if (prog.u.uCoin) gl.uniform1f(prog.u.uCoin, 0.095);
+    gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_INT, 0);
+  }
+  function render() {
+    resize(); view();
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!meshes) return;
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    var cutOn = cutVal > 1;
+    drawMesh(meshes.plinth, progStone, [0.70, 0.70, 0.72, 0], false, 0);
+    drawMesh(meshes.bull, progStone, [0.93, 0.90, 0.84, 1], cutOn, 0);
+    drawMesh(meshes.eu, progStone, [0.96, 0.93, 0.89, 2], cutOn, 0);
+    drawMesh(meshes.head, progStone, [0.9, 0.7, 0.6, 3], cutOn, 0);
+    if (cutOn) {
+      gl.cullFace(gl.FRONT);
+      drawMesh(meshes.bull, progIn, null, true, 1e3);
+      drawMesh(meshes.eu, progIn, null, true, levelE);
+      drawMesh(meshes.head, progIn, null, true, levelE);
+      gl.cullFace(gl.BACK);
+    }
+    placeTag();
+  }
+  function placeTag() {
+    var tag = $('tagE'); if (!ready) { tag.hidden = true; return; }
+    var p = [-0.30, levelE, Math.min(0.2, cutZ())], x = VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12], y = VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13], w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15];
+    if (w <= 0) { tag.hidden = true; return; }
+    tag.hidden = false;
+    tag.style.left = ((x / w * 0.5 + 0.5) * canvas.clientWidth) + 'px'; tag.style.top = ((1 - (y / w * 0.5 + 0.5)) * canvas.clientHeight) + 'px';
+    placeRuler();
+  }
+  var tkEls = null;
+  function proj(p) {
+    var x = VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12], y = VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13], w = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15];
+    if (w <= 0) return null;
+    return [(x / w * 0.5 + 0.5) * canvas.clientWidth, (1 - (y / w * 0.5 + 0.5)) * canvas.clientHeight];
+  }
+  function placeRuler() {
+    var host = $('ruler');
+    if (!tkEls) {
+      tkEls = {};
+      ['m', 'w', 'g'].forEach(function (k) { var d = document.createElement('div'); d.className = 'tk' + (k === 'w' ? ' wm' : k === 'g' ? ' gl' : ''); d.innerHTML = '<i></i><span></span>'; if (k === 'g') d.removeChild(d.firstChild); host.appendChild(d); tkEls[k] = d; });
+      tkEls.b = document.createElement('div'); tkEls.b.className = 'gb'; host.appendChild(tkEls.b);
+    }
+    var d = MODES[mode], zc = Math.min(0.2, cutZ());
+    var rx = VP[0], rz = VP[8], rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl;
+    var BX = 0.20 + rx * 0.62, BZ = rz * 0.62 + (0.2 - zc) * 0;
+    function P3(y) { return [BX, y, BZ]; }
+    var qm = proj(P3(levelFor(0))), qw = proj(P3(levelE)), qt = proj(P3(yMaxE));
+    var els = [tkEls.m, tkEls.w, tkEls.g, tkEls.b];
+    if (!qm || !qw || !qt) { els.forEach(function (e) { e.hidden = true; }); return; }
+    els.forEach(function (e) { e.hidden = false; });
+    tkEls.m.style.left = qm[0] + 'px'; tkEls.m.style.top = qm[1] + 'px'; tkEls.m.lastChild.textContent = '27,05 € Männer (voll)';
+    tkEls.w.style.left = qw[0] + 'px'; tkEls.w.style.top = qw[1] + 'px'; tkEls.w.lastChild.textContent = d.wv + ' € Frauen';
+    var top = Math.min(qt[1], qw[1]), h = Math.max(2, Math.abs(qw[1] - qt[1]));
+    tkEls.b.style.left = (qw[0] + 6) + 'px'; tkEls.b.style.top = top + 'px'; tkEls.b.style.height = h + 'px';
+    tkEls.g.style.left = (qw[0] + 16) + 'px'; tkEls.g.style.top = (top + h / 2 - (h < 26 ? 22 : 0)) + 'px'; tkEls.g.lastChild.textContent = d.gv;
+  }
+
+  /* ---------- Animation und Eingabe ---------- */
+  var raf = 0, sway = null, tries = 0;
+  var userMoved = false;
+  function stopSway() { sway = null; userMoved = true; }
+  function tick() {
+    raf = 0; var more = false;
+    if (sway && !camGoal) { var el = performance.now() - sway.t0, amp = 0.5 * Math.max(0, 1 - el / 9000); if (amp <= 0.002) { cam.az = sway.base; sway = null; } else { cam.az = sway.base + amp * Math.sin(el / 1100); more = true; } }
+    if (camGoal) {
+      var k = 0.14; cam.tx += (camGoal.tx - cam.tx) * k; cam.ty += (camGoal.ty - cam.ty) * k; cam.tz += (camGoal.tz - cam.tz) * k; cam.az += (camGoal.az - cam.az) * k; cam.el += (camGoal.el - cam.el) * k; cam.dist += (camGoal.dist - cam.dist) * k;
+      if (Math.abs(camGoal.az - cam.az) + Math.abs(camGoal.el - cam.el) + Math.abs(camGoal.dist - cam.dist) * 0.2 + Math.abs(camGoal.tx - cam.tx) + Math.abs(camGoal.ty - cam.ty) + Math.abs(camGoal.tz - cam.tz) < 0.002) { cam.tx = camGoal.tx; cam.ty = camGoal.ty; cam.tz = camGoal.tz; cam.az = camGoal.az; cam.el = camGoal.el; cam.dist = camGoal.dist; camGoal = null; } else more = true;
+    }
+    if (Math.abs(levelGoal - levelE) > 0.0005) { var dl = levelGoal - levelE, sg = dl < 0 ? -1 : 1; levelE += sg * Math.min(Math.abs(dl), Math.max(0.006, Math.min(0.03, Math.abs(dl) * 0.12))); more = true; } else levelE = levelGoal;
+    render(); if (more) raf = requestAnimationFrame(tick);
+  }
+  function redraw() { if (!raf) raf = requestAnimationFrame(tick); }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Füllhöhe so wählen, dass die leere (schraffierte) Fläche im aktuellen Schnitt genau den Anteil der Lücke hat */
+  var rowsC = null, rowsKey = null;
+  function rowsFor() {
+    var z = cutVal > 1 ? cutZ() : 0.0, key = z.toFixed(4) + '|' + (FEk ? 1 : 0);
+    if (rowsC && rowsKey === key) return rowsC;
+    var st = 0.01, rows = [], total = 0, y, x;
+    for (y = yMaxE; y >= yMinE; y -= st) {
+      var w = 0;
+      for (x = -1.0; x <= 0.86; x += st) if (sampleF(FEk, x, y, z) < 0 || sampleF(FHk, x, y, z) < 0) w++;
+      rows.push([y, w]); total += w;
+    }
+    rowsC = { rows: rows, total: total, st: st }; rowsKey = key; return rowsC;
+  }
+  function levelFor(lvl) {
+    var fallback = yMinE + lvl * (yMaxE - yMinE);
+    if (!FEk) return fallback;
+    var R = rowsFor(), rows = R.rows, total = R.total, st = R.st;
+    if (total < 20) return fallback;
+    var cum = 0, goal = (1 - lvl) * total;
+    for (var i = 0; i < rows.length; i++) {
+      if (cum + rows[i][1] >= goal) return rows[i][0] + st * (rows[i][1] > 0 ? (cum + rows[i][1] - goal) / rows[i][1] : 0);
+      cum += rows[i][1];
+    }
+    return yMinE;
+  }
+  function areaLevel() { return levelFor(MODES[mode].lvl); }
+  function setLevel(instant) {
+    levelGoal = areaLevel();
+    if (instant || reduce) levelE = levelGoal;
+    redraw();
+  }
+  function setMode(k) {
+    mode = k; ['unber', 'ber', 'am'].forEach(function (n) { $('m-' + n).setAttribute('aria-pressed', n === k ? 'true' : 'false'); });
+    var d = MODES[k]; $('rM').textContent = d.m; $('rW').textContent = d.w; $('rG').textContent = d.g; $('sentence').textContent = d.sentence; $('what').textContent = d.what; $('tagE').textContent = d.tag;
+    if (ready) setLevel(false);
+  }
+  function setView(k) {
+    sway = null;
+    ['seite', 'schraeg', 'vorn', 'gesicht'].forEach(function (n) { $('v-' + n).setAttribute('aria-pressed', n === k ? 'true' : 'false'); });
+    var v = VIEWS[k], tg = v.t || T0;
+    if (k === 'gesicht') { if (prevCut === null) prevCut = cutVal; cutVal = 0; $('cut').value = 0; } else if (prevCut !== null) { cutVal = prevCut; $('cut').value = prevCut; prevCut = null; }
+    if (ready) setLevel(true);
+    if (reduce) { cam.az = v.az; cam.el = v.el; cam.dist = v.dist; cam.tx = tg[0]; cam.ty = tg[1]; cam.tz = tg[2]; camGoal = null; } else camGoal = { az: v.az, el: v.el, dist: v.dist, tx: tg[0], ty: tg[1], tz: tg[2] };
+    redraw();
+  }
+  ['unber', 'ber', 'am'].forEach(function (k) { $('m-' + k).addEventListener('click', function () { setMode(k); }); });
+  ['seite', 'schraeg', 'vorn', 'gesicht'].forEach(function (k) { $('v-' + k).addEventListener('click', function () { userMoved = true; setView(k); }); });
+  $('cut').addEventListener('input', function (e) { stopSway(); cutVal = +e.target.value; if (ready) setLevel(true); redraw(); });
+
+  var ptrs = {}, lastPinch = 0;
+  canvas.addEventListener('pointerdown', function (e) { stopSway(); canvas.setPointerCapture(e.pointerId); ptrs[e.pointerId] = [e.clientX, e.clientY]; camGoal = null; });
+  canvas.addEventListener('pointermove', function (e) {
+    var p = ptrs[e.pointerId]; if (!p) return; var ids = Object.keys(ptrs);
+    if (ids.length === 1) { cam.az -= (e.clientX - p[0]) * 0.007; cam.el = Math.max(-0.2, Math.min(1.25, cam.el + (e.clientY - p[1]) * 0.006)); }
+    ptrs[e.pointerId] = [e.clientX, e.clientY];
+    if (ids.length === 2) { var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (lastPinch) cam.dist = Math.max(0.4, Math.min(9, cam.dist * lastPinch / d)); lastPinch = d; }
+    redraw();
+  });
+  function up(e) { delete ptrs[e.pointerId]; lastPinch = 0; }
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', function (e) { stopSway(); e.preventDefault(); cam.dist = Math.max(0.4, Math.min(9, cam.dist * Math.exp(e.deltaY * 0.0012))); redraw(); }, { passive: false });
+  window.addEventListener('resize', redraw);
+  var fsBtn = $('fs');
+  if (viewer.requestFullscreen) {
+    fsBtn.hidden = false;
+    fsBtn.addEventListener('click', function () {
+      try {
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+        else { var pr = viewer.requestFullscreen(); if (pr && pr.catch) pr.catch(function () { fsBtn.hidden = true; }); }
+      } catch (e) { fsBtn.hidden = true; }
+    });
+    document.addEventListener('fullscreenchange', function () { setTimeout(redraw, 50); });
+  }
+
+  /* ---------- Modell bauen ---------- */
+  function later() { return new Promise(function (r) { setTimeout(r, 20); }); }
+  async function build() {
+    var coarse = Math.min(window.innerWidth, 1000) < 700 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    var hB = coarse ? 0.0165 : 0.0095, hE = coarse ? 0.0125 : 0.0072, t0 = performance.now();
+    setStatus('Sockel und Stier werden modelliert …'); await later();
+    var FP = buildPlinth(0.02), FB = buildBull(hB); await later();
+    setStatus('Europa wird modelliert …'); await later();
+    var FE = buildEuropa(hE); await later();
+    setStatus('Oberflächen werden berechnet …'); await later();
+    var mp = surfaceNets(FP), mb = surfaceNets(FB); await later();
+    carve(FE, FB, 0.004); var me = surfaceNets(FE); await later();
+    setStatus('Gesicht wird modelliert …'); await later();
+    var FH = buildHead(coarse ? 0.0048 : 0.003), mh = surfaceNets(FH); await later();
+    setStatus('Schattierung wird vorbereitet …'); await later();
+    bakeAO(mb, [FB, FE, FH]); bakeAO(me, [FB, FE, FH]); bakeAO(mh, [FB, FE, FH]); await later();
+    setStatus('Schatten werden berechnet …'); await later();
+    var Ld = [0.5, 0.85, 0.6], ns = coarse ? 22 : 34; bakeShadow(mb, [FB, FE, FH], Ld, ns); await later(); bakeShadow(me, [FB, FE, FH], Ld, ns); await later(); bakeShadow(mh, [FB, FE, FH], Ld, ns); await later(); bakeShadow(mp, [FP, FB, FE, FH], Ld, ns);
+    var lo = 1e9, hi = -1e9; for (var i = 1; i < me.pos.length; i += 3) { lo = Math.min(lo, me.pos[i]); hi = Math.max(hi, me.pos[i]); }
+    yMinE = lo; yMaxE = hi;
+    meshes = { plinth: upload(mp), bull: upload(mb), eu: upload(me), head: upload(mh) };
+    FP = FB = null; FEk = FE; FHk = FH; ready = true; statusEl.hidden = true;
+    window.__info = { ms: Math.round(performance.now() - t0), tris: (mp.idx.length + mb.idx.length + me.idx.length + mh.idx.length) / 3, yMinE: yMinE, yMaxE: yMaxE };
+    setLevel(true); setView(window.innerWidth < 600 ? 'schraeg' : 'seite'); render(); window.__ready = true;
+    (function startSway() { if (reduce || userMoved || tries++ > 400) return; if (camGoal) { setTimeout(startSway, 300); return; } sway = { base: cam.az, t0: performance.now() }; redraw(); })();
+  }
+  window.__api = { dbg: function () { return [!!camGoal, !!sway, userMoved, reduce, tries]; }, setMode: setMode, setView: setView, setCut: function (v) { cutVal = v; $('cut').value = v; if (ready) setLevel(true); redraw(); }, cam: cam, render: render, setCam: function (az, el, dist, t) { camGoal = null; cam.az = az; cam.el = el; cam.dist = dist; if (t) { cam.tx = t[0]; cam.ty = t[1]; cam.tz = t[2]; } render(); } };
+  setMode('unber');
+  build().catch(function (e) { statusEl.hidden = false; stextEl.textContent = 'Fehler beim Berechnen: ' + e.message; window.__err = String(e && e.stack || e); });
+})();
+</script>
+
+</body></html>
